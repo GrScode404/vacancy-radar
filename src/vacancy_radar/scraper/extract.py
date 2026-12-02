@@ -3,6 +3,7 @@
 import json
 import logging
 import re
+from datetime import date, datetime
 from typing import Any
 from urllib.parse import urlsplit
 
@@ -183,3 +184,15 @@ def posting_identifier(posting: JobPosting) -> str | None:
     if isinstance(value, bool) or not isinstance(value, (str, int)):
         return None
     return str(value).strip() or None
+
+
+def posting_date(posting: JobPosting) -> date | None:
+    """datePosted из JSON-LD как дата, иначе None."""
+    raw = _text(posting.get("datePosted"))
+    if raw is None:
+        return None
+    try:
+        return datetime.fromisoformat(raw).date()
+    except ValueError:
+        logger.warning("datePosted не разбирается: %r", raw)
+        return None
