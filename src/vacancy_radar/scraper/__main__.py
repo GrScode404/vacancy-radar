@@ -22,7 +22,9 @@ _OUTCOMES = ("inserted", "updated", "unchanged", "duplicate", "skipped")
 def _configure_logging() -> None:
     level = os.environ.get("LOG_LEVEL", "").strip().upper() or "INFO"
     if level not in logging.getLevelNamesMapping():
-        raise SystemExit(f"LOG_LEVEL={level!r}: ожидается DEBUG, INFO, WARNING или ERROR")
+        raise SystemExit(
+            f"LOG_LEVEL={level!r}: ожидается DEBUG, INFO, WARNING или ERROR"
+        )
     logging.basicConfig(
         level=level, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
