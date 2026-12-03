@@ -5,9 +5,14 @@
 Модуль работает только с файловой системой; скачивание — снаружи.
 """
 
+import json
+import logging
 from dataclasses import dataclass
 from datetime import datetime
+from pathlib import Path
 from typing import Any, Self
+
+logger = logging.getLogger(__name__)
 
 FORMAT_VERSION = 1
 
@@ -57,6 +62,23 @@ class CacheMeta:
         )
 
 
+@dataclass(frozen=True, slots=True)
+class CacheEntry:
+    """Запись кеша целиком: метаданные и HTML (байты как есть)."""
+
+    meta: CacheMeta
+    html: bytes
+
+
+def _paths(cache_dir: Path, external_id: str) -> tuple[Path, Path]:
+    """Пути к паре файлов записи: (.html, .json).
+
+    external_id — только ASCII-цифры (см. external_id_from_url),
+    поэтому безопасен как имя файла.
+    """
+    return cache_dir / f"{external_id}.html", cache_dir / f"{external_id}.json"
+
+
 def needs_fetch(
     meta: CacheMeta | None, lastmod: datetime | None, *, refresh: bool
 ) -> bool:
@@ -69,3 +91,32 @@ def needs_fetch(
     if lastmod is None:
         return False
     return meta.lastmod != lastmod
+
+
+def read_entry(cache_dir: Path, external_id: str) -> CacheEntry | None:
+    """Прочитать запись кеша; None — записи нет или она испорчена.
+
+    Нет записи — debug; испорченные метаданные или нет HTML — warning с путём.
+    Прочие ошибки файловой системы (нет прав и т.п.) пробрасываются.
+    """
+    html_path, json_path = _paths(cache_dir, external_id)
+
+    try:
+        raw_meta = json_path.read_bytes()
+    except FileNotFoundError:
+        logger.debug("Кеш: записи нет: %s", json_path)
+        return None
+
+    try:
+        meta = CacheMeta.from_json_dict(json.loads(raw_meta))
+    except ValueError as exc:
+        logger.warning("Кеш: испорчены метаданные %s: %s", json_path, exc)
+        return None
+
+    try:
+        html = html_path.read_bytes()
+    except FileNotFoundError:
+        logger.warning("Кеш: есть метаданные, но нет HTML: %s", html_path)
+        return None
+
+    return CacheEntry(meta=meta, html=html)
