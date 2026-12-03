@@ -18,6 +18,8 @@ _BLOCK_TAGS = ("p", "li", "h1", "h2", "h3", "h4", "h5", "h6")
 _WHITESPACE = re.compile(r"\s+")
 _CURRENCY_ALIASES = {"RUR": "RUB"}  # RUR — устаревший код рубля
 _UNIT_TEXT = {"HOUR": "в час", "DAY": "в день", "WEEK": "в неделю", "YEAR": "в год"}
+# Фраза, по которой узнаём архивную вакансию (разведка 2026-12-03).
+_ARCHIVE_MARKER = "Вакансия в архиве"
 
 
 def extract_job_posting(html: str) -> JobPosting | None:
@@ -34,6 +36,19 @@ def extract_job_posting(html: str) -> JobPosting | None:
             if isinstance(item, dict) and item.get("@type") == "JobPosting":
                 return item
     return None
+
+
+def is_archived(html: str) -> bool:
+    """Проверить, что это страница архивной вакансии Хабр Карьеры.
+
+    Признак — фраза «Вакансия в архиве». На архивной странице она есть
+    в двух независимых местах: в SEO-мета (description, og:, twitter:)
+    и в заглушке блока отклика. На живых страницах её нет.
+
+    Вызывать, только когда JSON-LD нет: фразу в тексте живой вакансии
+    функция приняла бы за архив.
+    """
+    return _ARCHIVE_MARKER in html
 
 
 def html_to_text(html: str) -> str:
