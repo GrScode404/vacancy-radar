@@ -7,8 +7,9 @@
 
 import json
 import logging
+import os
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Self
 
@@ -79,6 +80,20 @@ def _paths(cache_dir: Path, external_id: str) -> tuple[Path, Path]:
     return cache_dir / f"{external_id}.html", cache_dir / f"{external_id}.json"
 
 
+def _write_atomic(path: Path, data: bytes) -> None:
+    """Атомарно записать файл: временный рядом, fsync, os.replace()."""
+    tmp = path.with_name(path.name + ".tmp")
+    try:
+        with tmp.open("wb") as f:
+            f.write(data)
+            f.flush()
+            os.fsync(f.fileno())
+        os.replace(tmp, path)
+    except BaseException:
+        tmp.unlink(missing_ok=True)
+        raise
+
+
 def needs_fetch(
     meta: CacheMeta | None, lastmod: datetime | None, *, refresh: bool
 ) -> bool:
@@ -119,4 +134,23 @@ def read_entry(cache_dir: Path, external_id: str) -> CacheEntry | None:
         logger.warning("Кеш: есть метаданные, но нет HTML: %s", html_path)
         return None
 
+    return CacheEntry(meta=meta, html=html)
+
+
+def write_entry(
+    cache_dir: Path, external_id: str, html: bytes, lastmod: datetime | None
+) -> CacheEntry:
+    """Сохранить страницу в кеш: сначала HTML, потом .json.
+
+    .json появляется только при целом HTML — так пара файлов
+    всегда означает целую запись.
+    """
+    if lastmod is not None and lastmod.tzinfo is None:
+        raise ValueError(f"lastmod без часового пояса: {lastmod!r}")
+    html_path, json_path = _paths(cache_dir, external_id)
+    meta = CacheMeta(lastmod=lastmod, fetched_at=datetime.now(UTC))
+    cache_dir.mkdir(parents=True, exist_ok=True)
+    _write_atomic(html_path, html)
+    text = json.dumps(meta.to_json_dict(), indent=2) + "\n"
+    _write_atomic(json_path, text.encode())
     return CacheEntry(meta=meta, html=html)
