@@ -92,7 +92,7 @@ def _parse_args(argv: Sequence[str] | None = None) -> _Args:
         required=True,
         metavar="N",
         help="обойти N самых свежих записей карты. "
-        "Это записи, а не новые вакансии: часть уйдёт в архив, 404 и дубли",
+        "Это записи, а не новые вакансии: часть архивной, удалённой или дублем.",
     )
     parser.add_argument(
         "--refresh",
@@ -179,7 +179,7 @@ def _obtain_page(
                     logger.warning("charset=%s вместо utf-8: %s", charset, url)
                 source = "fetched"
             case NotFound():
-                logger.info("404, вакансии нет: %s", url)
+                logger.info("Вакансии нет на сайте: %s", url)
                 return "not_found", None
             case Failed(reason=reason):
                 logger.warning("Не скачано (%s): %s", reason, url)

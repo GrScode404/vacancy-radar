@@ -31,7 +31,7 @@ class Ok:
 
 @dataclass(frozen=True, slots=True)
 class NotFound:
-    """404: вакансии нет (карта отстаёт — это нормальный исход)."""
+    """404 / 410: вакансии нет (карта отстаёт — это нормальный исход)."""
 
 
 @dataclass(frozen=True, slots=True)
@@ -57,7 +57,7 @@ class Redirect:
 
 @dataclass(frozen=True, slots=True)
 class Unexpected:
-    """Прочие статусы (400, 410, …): пропуск без повторов."""
+    """Прочие статусы (400, 451, …): пропуск без повторов."""
 
     status: int
 
@@ -114,7 +114,7 @@ def _classify(response: httpx.Response) -> FetchOutcome | _Retry:
     match response.status_code:
         case 200:
             return Ok(content=response.content, charset=response.charset_encoding)
-        case 404:
+        case 404 | 410:
             return NotFound()
         case 401 | 403:
             return Blocked(response.status_code)
