@@ -1,10 +1,12 @@
 """Прогон скрейпера: карта сайта → страницы (кеш или сеть) → raw_vacancies."""
 
+import argparse
 import gzip
 import logging
 import os
 import zlib
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Literal, assert_never
@@ -35,9 +37,8 @@ _SITEMAP_URL = "https://career.habr.com/sitemap_vacancies.xml.gz"
 _CACHE_DIR = Path("data/cache/habr")
 _SITEMAP_COPY = "sitemap_vacancies.xml"  # распакованная копия — для глаз и разбора
 _GZIP_MAGIC = b"\x1f\x8b"
-_LIMIT = 5  # временно: первый живой запуск; станет --limit (решение 4)
-_REFRESH = False  # временно: станет --refresh (решение 4)
 _MAX_FAILURES_IN_ROW = 5
+_PROGRESS_EVERY = 25  # строка «Пройдено N из M» — раз в столько записей
 
 # Строка 1 сводки — откуда страница; каждая вакансия ровно в одном счётчике.
 type PageSource = Literal[
@@ -60,6 +61,48 @@ class _Page:
     archived: bool
 
 
+@dataclass(frozen=True, slots=True)
+class _Args:
+    """Ключи командной строки — с типами, в отличие от argparse.Namespace."""
+
+    limit: int
+    refresh: bool
+
+
+def _positive_int(value: str) -> int:
+    try:
+        number = int(value)
+    except ValueError:
+        raise argparse.ArgumentTypeError(
+            f"ожидается целое число, получено {value!r}"
+        ) from None
+    if number < 1:
+        raise argparse.ArgumentTypeError(f"ожидается число ≥ 1, получено {number}")
+    return number
+
+
+def _parse_args(argv: Sequence[str] | None = None) -> _Args:
+    parser = argparse.ArgumentParser(
+        prog="python -m vacancy_radar.scraper",
+        description="Скачать вакансии Хабр Карьеры по карте сайта в raw_vacancies.",
+    )
+    parser.add_argument(
+        "--limit",
+        type=_positive_int,
+        required=True,
+        metavar="N",
+        help="обойти N самых свежих записей карты. "
+        "Это записи, а не новые вакансии: часть уйдёт в архив, 404 и дубли",
+    )
+    parser.add_argument(
+        "--refresh",
+        action="store_true",
+        help="скачать страницы заново, даже если они есть в кеше",
+    )
+    args = parser.parse_args(argv)
+    return _Args(limit=args.limit, refresh=args.refresh)
+
+
 def _configure_logging() -> None:
     level = os.environ.get("LOG_LEVEL", "").strip().upper() or "INFO"
     if level not in logging.getLevelNamesMapping():
@@ -69,6 +112,8 @@ def _configure_logging() -> None:
     logging.basicConfig(
         level=level, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
     )
+    # httpx пишет INFO на каждый запрос; прогресс показываем сами (_PROGRESS_EVERY)
+    logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 def _decompress_sitemap(content: bytes) -> bytes:
@@ -111,7 +156,7 @@ def _page_kind(html: str) -> Literal["vacancy", "archived", "suspicious"]:
 
 
 def _obtain_page(
-    client: httpx.Client, cache_dir: Path, entry: SitemapEntry
+    client: httpx.Client, cache_dir: Path, entry: SitemapEntry, *, refresh: bool
 ) -> tuple[PageSource, _Page | None]:
     """Страница вакансии из кеша или из сети. Page — только для fetched / cached.
 
@@ -122,7 +167,7 @@ def _obtain_page(
     cached = read_entry(cache_dir, entry.external_id)
     source: PageSource
     if cached is not None and not needs_fetch(
-        cached.meta, entry.lastmod, refresh=_REFRESH
+        cached.meta, entry.lastmod, refresh=refresh
     ):
         source = "cached"
         content = cached.html
@@ -168,12 +213,18 @@ def _run(
     client: httpx.Client,
     conn: psycopg.Connection[tuple[Any, ...]],
     counts: Counter[str],
+    *,
+    limit: int,
+    refresh: bool,
 ) -> None:
     """Весь прогон: карта → страницы → база. Счётчики — в counts."""
     sitemap = parse_sitemap(_download_sitemap(client, _CACHE_DIR))
+    entries = newest_first(sitemap)[:limit]
     failures_in_row = 0
-    for entry in newest_first(sitemap)[:_LIMIT]:
-        source, page = _obtain_page(client, _CACHE_DIR, entry)
+    for done, entry in enumerate(entries):
+        if done and done % _PROGRESS_EVERY == 0:
+            logger.info("Пройдено %d из %d", done, len(entries))
+        source, page = _obtain_page(client, _CACHE_DIR, entry, refresh=refresh)
         counts[source] += 1
         if source in ("failed", "suspicious"):
             failures_in_row += 1
@@ -210,11 +261,12 @@ def _log_summary(counts: Counter[str]) -> None:
 
 
 def main() -> None:
+    args = _parse_args()
     _configure_logging()
     counts: Counter[str] = Counter()
     try:
         with make_client() as client, connect() as conn:
-            _run(client, conn, counts)
+            _run(client, conn, counts, limit=args.limit, refresh=args.refresh)
     except _StopRun as stop:
         logger.error("Прогон остановлен: %s", stop)
         raise SystemExit(1) from None
