@@ -10,131 +10,131 @@
   url: "https://career.habr.com/vacancies/1000168291"
   hash: "92a2f7424fd865630fd20b25ace0c7cc1649609a4d4860e439204cd033d39476"
   title: "Тимлид разработки в команду DWH"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "Авито"
+  grade: lead
+  stack: [Java, Python, Flink, Kafka, Kafka Streams, Spark Streaming, Paimon, Kubernetes, Helm]
+  salary_from: 500000  # до вычета / на руки — не указано
+  salary_to: null
+  currency: RUB
+  work_format: remote
+  location: "Москва"
 
 - id: "1000170174"
   url: "https://career.habr.com/vacancies/1000170174"
   hash: "41e84e7de411c374083e7b6de5d42f5c9f0b6da1b8853e61471ea969ddbcc2eb"
   title: "Frontend разработчик"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "Инфраструктурная сервисная компания" # в тексте называется — Idea Platform
+  grade: unknown  # junior / middle / senior / lead / unknown
+  stack: [JavaScript, TypeScript, React, Redux, HTML, CSS, Java, PostgreSQL, Kubernetes, Kendo UI, D3.js, C3.js, i18n, Jest, Selenium, Protractor]
+  salary_from: 200000
+  salary_to: 300000
+  currency: RUB
+  work_format: remote  
+  location: "Москва" 
 
 - id: "1000166519"
   url: "https://career.habr.com/vacancies/1000166519"
   hash: "3bc46583572d0eb79ae5aa81848683f00c39a25ee5bc5d5c7c6e88f643914768"
-  title: "1C Developer"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  title: "1С Developer"
+  company: "Aston"
+  grade: middle  # junior / middle / senior / lead / unknown
+  stack: [1С, БСП, 1С:Бухгалтерия, 1С:ЗУП, 1С:ERP, 1С:УТ, 1С:Документооборот, 1С:УХ]
+  salary_from: 70000
+  salary_to: 104000
+  currency: RUB
+  work_format: remote
+  location: "Москва; Санкт-Петербург; Казань; Нижний Новгород; Самара" # в шапке только Москва; остальные — из списка офисов
 
 - id: "1000167775"
   url: "https://career.habr.com/vacancies/1000167775"
   hash: "1938f815b2bf080079658abde2eaa482967eaf91822376e7c0d93a9f0adeedec"
   title: "PHP-разработчик (Symfony)"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "AGIMA"
+  grade: senior
+  stack: [PHP, Symfony, Bitrix, PostgreSQL, Redis, Docker, GitLab CI, Nginx, retailCRM, Manzana, Firebase, Sendsay]
+  salary_from: null
+  salary_to: 260000
+  currency: RUB
+  work_format: hybrid
+  location: "Москва"
 
 - id: "1000166280"
   url: "https://career.habr.com/vacancies/1000166280"
   hash: "f62b66c5c949664f799af6351cb1aca303517f54dd27620484d96ea6a3ac6311"
   title: "C++ разработчик в offensive security (Windows)Red team"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "СПЕЦПО"
+  grade: middle
+  stack: [C, C++, C#, .NET, Python, PowerShell, Assembler, MASM, WinAPI, NtAPI, LLVM, IDA Pro, Ghidra, Binary Ninja]
+  salary_from: 200000 # на руки
+  salary_to: 250000
+  currency: RUB
+  work_format: office
+  location: "Санкт-Петербург"
 
 - id: "1000167600"
   url: "https://career.habr.com/vacancies/1000167600"
   hash: "8ee3df3e22a197abb714d17f3e031025fc3a58222b133f69bcb11a54950bc216"
   title: "Senior разработчик C#/.NET (криптография)"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "Vital Partners"
+  grade: lead
+  stack: [C#, .NET, ASP.NET, C, C++, SQL, MS SQL Server, PostgreSQL, Linux, Windows, gdb, lldb, Visual Studio Debugger]
+  salary_from: 300000  # на руки, + премии
+  salary_to: null
+  currency: RUB
+  work_format: office
+  location: "Москва"
 
 - id: "1000170641"
   url: "https://career.habr.com/vacancies/1000170641"
   hash: "df0bb9db5cde99ae0ba72fbfb30f3270592e6b5d15cc297e6e879d5a23ca6676"
   title: "Специалист по информационной безопасности (ГИС)"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "Ростелеком" # в тексте — дочерняя ООО «РТ-ВТ»
+  grade: senior
+  stack: [Linux, Windows Server, Active Directory, PostgreSQL, Kafka, Redis, Nginx, Kubernetes, 1С, ViPNet, Континент, КриптоПро, Secret Net, Dallas Lock, UserGate, Positive Technologies, Solar, ЕСИА, СМЭВ, ЕПГУ]
+  salary_from: null # числа — номера законов и приказов, не зарплата; «оклад по результатам интервью»
+  salary_to: null
+  currency: null
+  work_format: unknown
+  location: "Москва"
 
 - id: "1000170640"
   url: "https://career.habr.com/vacancies/1000170640"
   hash: "d8900b0745485513d2670eae7d9f0d9e935a1eb66c90a46800c42247e3e1f4a3"
   title: "Методолог по информационной безопасности (направление аналитики и контроля)"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "Ростелеком"  # в тексте — дочерняя ООО «РТЛ-Технологии»
+  grade: senior
+  stack: []
+  salary_from: null  # числа — номера законов, стаж, часы; «оклад по результатам интервью»
+  salary_to: null
+  currency: null
+  work_format: hybrid
+  location: "Москва"
 
 - id: "1000170275"
   url: "https://career.habr.com/vacancies/1000170275"
   hash: "000f816433c6773596f8b812f28518ebddcd402fe4ed27ca477103c1921e9e1e"
   title: "Системный аналитик"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "Московский международный университет"
+  grade: unknown
+  stack: [SQL, Word, Excel, Google Sheets, Google Apps Script, VBA, Adobe Photoshop]
+  salary_from: 150000  # до вычета налога
+  salary_to: 150000
+  currency: RUB
+  work_format: office
+  location: "Москва"
 
 - id: "1000170270"
   url: "https://career.habr.com/vacancies/1000170270"
   hash: "b5a58f1a12a43ee7466a5533f7ba28cd084c09c8f90754c80c9f109e448113c4"
   title: "Специалист по работе с данными"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "Московский международный университет"
+  grade: unknown  # «главный специалист» — должность, не грейд
+  stack: [Word, Excel, Google Sheets, Google Apps Script, VBA, Adobe Photoshop]
+  salary_from: 150000  # до вычета налога
+  salary_to: 150000
+  currency: RUB
+  work_format: office
+  location: "Москва"
 
 - id: "1000170236"
   url: "https://career.habr.com/vacancies/1000170236"
