@@ -1,0 +1,267 @@
+# Эталон этапа 2: ручная разметка 20 вакансий. Правила — labeling-rules.md.
+# Тексты вакансий — eval/texts/<id>.txt.
+#
+# TODO — поле ещё не размечено; оценка не запустится, пока TODO остались.
+# null — «в тексте этого нет» (это ответ, а не пропуск).
+# id / url / hash — служебные поля, не размечаются. hash — от raw_text на момент
+# выгрузки: если вакансия потом изменится, оценка это заметит.
+
+- id: "1000168291"
+  url: "https://career.habr.com/vacancies/1000168291"
+  hash: "92a2f7424fd865630fd20b25ace0c7cc1649609a4d4860e439204cd033d39476"
+  title: "Тимлид разработки в команду DWH"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000170174"
+  url: "https://career.habr.com/vacancies/1000170174"
+  hash: "41e84e7de411c374083e7b6de5d42f5c9f0b6da1b8853e61471ea969ddbcc2eb"
+  title: "Frontend разработчик"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000166519"
+  url: "https://career.habr.com/vacancies/1000166519"
+  hash: "3bc46583572d0eb79ae5aa81848683f00c39a25ee5bc5d5c7c6e88f643914768"
+  title: "1C Developer"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000167775"
+  url: "https://career.habr.com/vacancies/1000167775"
+  hash: "1938f815b2bf080079658abde2eaa482967eaf91822376e7c0d93a9f0adeedec"
+  title: "PHP-разработчик (Symfony)"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000166280"
+  url: "https://career.habr.com/vacancies/1000166280"
+  hash: "f62b66c5c949664f799af6351cb1aca303517f54dd27620484d96ea6a3ac6311"
+  title: "C++ разработчик в offensive security (Windows)Red team"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000167600"
+  url: "https://career.habr.com/vacancies/1000167600"
+  hash: "8ee3df3e22a197abb714d17f3e031025fc3a58222b133f69bcb11a54950bc216"
+  title: "Senior разработчик C#/.NET (криптография)"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000170641"
+  url: "https://career.habr.com/vacancies/1000170641"
+  hash: "df0bb9db5cde99ae0ba72fbfb30f3270592e6b5d15cc297e6e879d5a23ca6676"
+  title: "Специалист по информационной безопасности (ГИС)"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000170640"
+  url: "https://career.habr.com/vacancies/1000170640"
+  hash: "d8900b0745485513d2670eae7d9f0d9e935a1eb66c90a46800c42247e3e1f4a3"
+  title: "Методолог по информационной безопасности (направление аналитики и контроля)"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000170275"
+  url: "https://career.habr.com/vacancies/1000170275"
+  hash: "000f816433c6773596f8b812f28518ebddcd402fe4ed27ca477103c1921e9e1e"
+  title: "Системный аналитик"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000170270"
+  url: "https://career.habr.com/vacancies/1000170270"
+  hash: "b5a58f1a12a43ee7466a5533f7ba28cd084c09c8f90754c80c9f109e448113c4"
+  title: "Специалист по работе с данными"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000170236"
+  url: "https://career.habr.com/vacancies/1000170236"
+  hash: "fa381bd20258e35fd653c904f63b5b96346030db1da309eacd514a151c7109ac"
+  title: "Инженер по тестированию (Python / API) / QA Engineer"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000170231"
+  url: "https://career.habr.com/vacancies/1000170231"
+  hash: "b5abb8b8d27fc603c0b0c38258b6e6460ec861ae34851ecd62a4680e43a5841a"
+  title: "Инженер по нагрузочному тестированию (JMeter) / Performance QA Engineer"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000153847"
+  url: "https://career.habr.com/vacancies/1000153847"
+  hash: "78d12fdccb3ed5baf0117e8c0ca104ac6105af3bbf0970115c621435bb2e667e"
+  title: "Automation QA Engineer\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b in Python"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000167594"
+  url: "https://career.habr.com/vacancies/1000167594"
+  hash: "6aa4665ade31237c80164e8ed84a8d40ecbf4ae6c329fa62811cbb433cc1b546"
+  title: "Team Lead команды разработки"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000164629"
+  url: "https://career.habr.com/vacancies/1000164629"
+  hash: "d1c34ccb7c59b74a4cd52a07a8172f61bdfefd0315b1dd1a50a9ab5080a62e25"
+  title: "Техлид в команду высокоточных цифровых дорожных карт"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000170262"
+  url: "https://career.habr.com/vacancies/1000170262"
+  hash: "5db161f0cebb8da1358dc5d968be981dbed33c44097e53b4cff6aefabccc339c"
+  title: "Системный аналитик 1С"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000168310"
+  url: "https://career.habr.com/vacancies/1000168310"
+  hash: "5a37ef5e0af0600d594f2ff058f8a4c12e3f2b854d3ff9f72ba00325ac592f33"
+  title: "IT Product менеджер (Финансы)"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000170166"
+  url: "https://career.habr.com/vacancies/1000170166"
+  hash: "0fb3be11deee49f5f6b142a95e2cd40e260f50dc9fc1f41d8fad1ec0f4c988f9"
+  title: "Мастер по ремонту оборудования"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000170702"
+  url: "https://career.habr.com/vacancies/1000170702"
+  hash: "c76ff62c64219e86f73dc198c25f671000964414c0d2e76ceec61d931359edb9"
+  title: "Оператор контактного центра (исходящие, тёплые звонки)"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
+
+- id: "1000170224"
+  url: "https://career.habr.com/vacancies/1000170224"
+  hash: "652e2e73b71d9e89bf4145b4e40d1b3dfa9e82494ea2400ed697c40f90362525"
+  title: "Стажер в медицинский отдел (Medical Affairs, Женское здоровье)"
+  company: TODO
+  grade: TODO  # junior / middle / senior / lead / unknown
+  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
+  salary_from: TODO  # целое число или null
+  salary_to: TODO  # целое число или null
+  currency: TODO  # RUB / USD / EUR или null
+  work_format: TODO  # remote / hybrid / office / unknown
+  location: TODO  # "Москва; Вологда" или null
