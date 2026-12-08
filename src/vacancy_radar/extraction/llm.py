@@ -21,16 +21,20 @@ class Extraction:
     raw: AIMessage  # что модель написала на самом деле
     error: BaseException | None
     input_tokens: int | None
+    output_tokens: int | None  # с размышлениeм — вместе с ним
+    thinking: str  # текст размышления; "" — если reasoning выключен
 
 
-def make_extractor(model_name: str = MODEL_NAME) -> Runnable[Any, Any]:
+def make_extractor(
+    model_name: str = MODEL_NAME, *, reasoning: bool = False
+) -> Runnable[Any, Any]:
     """Модель со structured output. Создаётся один раз на весь прогон."""
     model = init_chat_model(
         model_name,
         model_provider="ollama",
         temperature=0,
         num_ctx=16384,
-        reasoning=False,
+        reasoning=reasoning,
     )
     return model.with_structured_output(Vacancy, include_raw=True)
 
@@ -45,4 +49,6 @@ def extract(extractor: Runnable[Any, Any], raw_text: str) -> Extraction:
         raw=raw,
         error=result["parsing_error"],
         input_tokens=usage["input_tokens"] if usage else None,
+        output_tokens=usage["output_tokens"] if usage else None,
+        thinking=raw.additional_kwargs.get("reasoning_content", ""),
     )

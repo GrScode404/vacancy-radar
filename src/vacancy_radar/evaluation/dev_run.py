@@ -22,19 +22,22 @@ from vacancy_radar.extraction.prompt import SYSTEM_PROMPT
 _RUNS_DIR = Path("eval/dev/runs")
 
 
-def _parse_args(argv: Sequence[str] | None = None) -> str:
-    """Ключи командной строки; возвращает метку прогона."""
+def _parse_args(argv: Sequence[str] | None = None) -> tuple[str, bool]:
+    """Ключи командной строки: метка прогона и включено ли размышление."""
     parser = argparse.ArgumentParser(
         prog="python -m vacancy_radar.evaluation.dev_run",
         description=f"Прогнать модель по отладочному набору → {_RUNS_DIR}/<label>.json",
     )
     parser.add_argument("label", help="метка версии промпта: v1, v2…")
-    label: str = parser.parse_args(argv).label
-    return label
+    parser.add_argument(
+        "--reasoning", action="store_true", help="модель думает перед ответом"
+    )
+    args = parser.parse_args(argv)
+    return args.label, args.reasoning
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    label = _parse_args(argv)
+    label, reasoning = _parse_args(argv)
     path = _RUNS_DIR / f"{label}.json"
     if path.exists():
         raise SystemExit(f"{path} уже есть — возьми новую метку")
@@ -42,7 +45,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     with connect() as conn:
         sources = load_sources(conn, DEV_IDS)
 
-    extractor = make_extractor()
+    extractor = make_extractor(reasoning=reasoning)
     results: list[dict[str, Any]] = []
     for source in sources:
         start = time.perf_counter()
@@ -57,6 +60,8 @@ def main(argv: Sequence[str] | None = None) -> None:
                 # сырой ответ модели — только когда он не прошёл валидацию
                 "raw": None if r.vacancy else r.raw.content,
                 "vacancy": r.vacancy.model_dump() if r.vacancy else None,
+                "output_tokens": r.output_tokens,
+                "thinking_chars": len(r.thinking),
             }
         )
         print(f"{source.external_id}: {seconds} с, ошибка: {r.error is not None}")
@@ -64,6 +69,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     run = {
         "label": label,
         "model": MODEL_NAME,
+        "reasoning": reasoning,
         "prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:12],
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "results": results,
