@@ -1,0 +1,219 @@
+{
+  "label": "v4",
+  "model": "qwen3:8b",
+  "reasoning": true,
+  "prompt_sha256": "99026c9188e2",
+  "created_at": "2026-12-08T13:07:29+00:00",
+  "results": [
+    {
+      "id": "1000170621",
+      "seconds": 58.5,
+      "input_tokens": 2344,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Backend-разработчик (Python/Django)",
+        "company": "ТЛ Групп",
+        "grade": "junior",
+        "stack": [
+          "Django",
+          "Linux",
+          "Python",
+          "Git",
+          "SQL",
+          "Docker",
+          "FastAPI"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва; Вологда"
+      },
+      "output_tokens": 2495,
+      "thinking_chars": 7580
+    },
+    {
+      "id": "1000166709",
+      "seconds": 13.5,
+      "input_tokens": 2514,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Senior DevOps-инженер",
+        "company": "AGIMA",
+        "grade": "senior",
+        "stack": [
+          "Python",
+          "Bash",
+          "Docker",
+          "Linux",
+          "MySQL",
+          "PostgreSQL",
+          "Apache Kafka",
+          "Kubernetes"
+        ],
+        "salary_from": null,
+        "salary_to": 240000,
+        "currency": "RUB",
+        "work_format": "remote",
+        "location": "Москва"
+      },
+      "output_tokens": 607,
+      "thinking_chars": 1653
+    },
+    {
+      "id": "1000169767",
+      "seconds": 13.1,
+      "input_tokens": 2948,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Технический лидер команды (php)",
+        "company": "СберЗдоровье",
+        "grade": "lead",
+        "stack": [
+          "PHP",
+          "Symfony",
+          "Laravel",
+          "Go",
+          "Python",
+          "RabbitMQ",
+          "Kafka",
+          "Redis",
+          "PostgreSQL"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва"
+      },
+      "output_tokens": 583,
+      "thinking_chars": 1579
+    },
+    {
+      "id": "1000170228",
+      "seconds": 13.8,
+      "input_tokens": 2465,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Инженер-тестировщик (ручное тестирование / API)",
+        "company": "IBS",
+        "grade": "middle",
+        "stack": [
+          "API",
+          "REST",
+          "Jira",
+          "YouTrack",
+          "Postman",
+          "Swagger",
+          "DevTools",
+          "Kibana",
+          "SQL"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва"
+      },
+      "output_tokens": 648,
+      "thinking_chars": 1674
+    },
+    {
+      "id": "1000169740",
+      "seconds": 13.9,
+      "input_tokens": 2742,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Старший VFX-художник (UE5)",
+        "company": "Леста Игры",
+        "grade": "senior",
+        "stack": [
+          "3ds Max",
+          "Houdini",
+          "Blender",
+          "Maya",
+          "Adobe Photoshop"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "office",
+        "location": "Москва"
+      },
+      "output_tokens": 692,
+      "thinking_chars": 1811
+    },
+    {
+      "id": "1000170185",
+      "seconds": 11.4,
+      "input_tokens": 2050,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Главный специалист по отоплению, вентиляции и кондиционированию (ОВиК)",
+        "company": "Капитал Груп",
+        "grade": "unknown",
+        "stack": [
+          "AutoCAD",
+          "Revit"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "office",
+        "location": "Москва"
+      },
+      "output_tokens": 580,
+      "thinking_chars": 1457
+    },
+    {
+      "id": "1000170139",
+      "seconds": 14.0,
+      "input_tokens": 1974,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Слесарь по обслуживанию и ремонту оборудования",
+        "company": "ЕВРАЗ",
+        "grade": "unknown",
+        "stack": [],
+        "salary_from": null,
+        "salary_to": 262000,
+        "currency": "RUB",
+        "work_format": "unknown",
+        "location": "Челябинск; Качканар"
+      },
+      "output_tokens": 744,
+      "thinking_chars": 1914
+    },
+    {
+      "id": "1000170645",
+      "seconds": 14.0,
+      "input_tokens": 2529,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Специалист по контекстной рекламе для работы с международными клиентами",
+        "company": "E-Promo",
+        "grade": "unknown",
+        "stack": [
+          "Яндекс.Метрика",
+          "Google Ads",
+          "Google Analytics"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Санкт-Петербург"
+      },
+      "output_tokens": 684,
+      "thinking_chars": 1837
+    }
+  ]
+}
