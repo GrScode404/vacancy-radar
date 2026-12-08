@@ -7,7 +7,8 @@
 from pathlib import Path
 
 from vacancy_radar.db import connect
-from vacancy_radar.evaluation.gold_template import GOLD_IDS, load_sources, write_texts
+from vacancy_radar.evaluation.gold_template import GOLD_IDS
+from vacancy_radar.evaluation.sources import load_sources, write_texts
 
 DEV_IDS: tuple[str, ...] = (
     "1000170621",  # Junior Python; зарплаты нет, «Москва/Вологда»

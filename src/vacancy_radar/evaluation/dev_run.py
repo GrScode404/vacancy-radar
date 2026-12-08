@@ -15,7 +15,7 @@ from typing import Any
 
 from vacancy_radar.db import connect
 from vacancy_radar.evaluation.dev_set import DEV_IDS
-from vacancy_radar.evaluation.gold_template import load_sources
+from vacancy_radar.evaluation.sources import load_sources
 from vacancy_radar.extraction.llm import MODEL_NAME, extract, make_extractor
 from vacancy_radar.extraction.prompt import SYSTEM_PROMPT
 
