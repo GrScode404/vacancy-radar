@@ -21,7 +21,7 @@ class Extraction:
     raw: AIMessage  # что модель написала на самом деле
     error: BaseException | None
     input_tokens: int | None
-    output_tokens: int | None  # с размышлениeм — вместе с ним
+    output_tokens: int | None  # с размышлением — вместе с ним
     thinking: str  # текст размышления; "" — если reasoning выключен
 
 
