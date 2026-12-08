@@ -1,0 +1,270 @@
+{
+  "label": "v5r",
+  "model": "qwen3:8b",
+  "reasoning": true,
+  "prompt_sha256": "2535392b7c1a",
+  "created_at": "2026-12-08T13:58:06+00:00",
+  "results": [
+    {
+      "id": "1000170621",
+      "seconds": 11.3,
+      "input_tokens": 2576,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Backend-разработчик (Python/Django)",
+        "company": "ТЛ Групп",
+        "grade": "junior",
+        "stack": [
+          "Python",
+          "Django",
+          "Linux",
+          "Git",
+          "SQL",
+          "Docker",
+          "FastAPI",
+          "Postman",
+          "curl"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва"
+      },
+      "output_tokens": 518,
+      "thinking_chars": 1312
+    },
+    {
+      "id": "1000166709",
+      "seconds": 16.5,
+      "input_tokens": 2746,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Senior DevOps-инженер",
+        "company": "AGIMA",
+        "grade": "senior",
+        "stack": [
+          "Python",
+          "Bash",
+          "Docker",
+          "Linux",
+          "MySQL",
+          "PostgreSQL",
+          "Apache Kafka",
+          "Kubernetes",
+          "Terraform",
+          "Ansible",
+          "GitLab CI",
+          "Jenkins",
+          "TeamCity",
+          "Prometheus",
+          "Grafana",
+          "Loki",
+          "ELK Stack",
+          "AWS",
+          "GCP",
+          "Azure",
+          "Yandex Cloud",
+          "RabbitMQ"
+        ],
+        "salary_from": null,
+        "salary_to": 240000,
+        "currency": "RUB",
+        "work_format": "remote",
+        "location": "Москва"
+      },
+      "output_tokens": 823,
+      "thinking_chars": 1973
+    },
+    {
+      "id": "1000169767",
+      "seconds": 17.4,
+      "input_tokens": 3180,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Технический лидер команды (php)",
+        "company": "СберЗдоровье",
+        "grade": "lead",
+        "stack": [
+          "PHP",
+          "Symfony",
+          "Laravel",
+          "Go",
+          "Python",
+          "RabbitMQ",
+          "Kafka",
+          "Redis",
+          "PostgreSQL",
+          "Kubernetes"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва"
+      },
+      "output_tokens": 832,
+      "thinking_chars": 2346
+    },
+    {
+      "id": "1000170228",
+      "seconds": 14.2,
+      "input_tokens": 2697,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Инженер-тестировщик (ручное тестирование / API)",
+        "company": "IBS",
+        "grade": "middle",
+        "stack": [
+          "REST API",
+          "SQL",
+          "Postman",
+          "Swagger",
+          "DevTools",
+          "Kibana"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва"
+      },
+      "output_tokens": 681,
+      "thinking_chars": 1825
+    },
+    {
+      "id": "1000169740",
+      "seconds": 16.5,
+      "input_tokens": 2974,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Старший VFX-художник (UE5)",
+        "company": "Леста Игры",
+        "grade": "senior",
+        "stack": [
+          "3ds Max",
+          "Houdini",
+          "Blender",
+          "Maya",
+          "Adobe Photoshop",
+          "Substance Designer",
+          "UE5",
+          "Git",
+          "Blueprint",
+          "Houdini FX",
+          "EmberGen",
+          "Unreal Insights"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "unknown",
+        "location": "Москва"
+      },
+      "output_tokens": 766,
+      "thinking_chars": 1908
+    },
+    {
+      "id": "1000170185",
+      "seconds": 13.8,
+      "input_tokens": 2282,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Главный специалист по отоплению, вентиляции и кондиционированию (ОВиК)",
+        "company": "Капитал Груп",
+        "grade": "unknown",
+        "stack": [
+          "AutoCAD",
+          "Revit"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "office",
+        "location": "Москва"
+      },
+      "output_tokens": 638,
+      "thinking_chars": 1593
+    },
+    {
+      "id": "1000170139",
+      "seconds": 16.5,
+      "input_tokens": 2206,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Слесарь по обслуживанию и ремонту оборудования",
+        "company": "ЕВРАЗ",
+        "grade": "unknown",
+        "stack": [],
+        "salary_from": null,
+        "salary_to": 262000,
+        "currency": "RUB",
+        "work_format": "office",
+        "location": "Качканар"
+      },
+      "output_tokens": 861,
+      "thinking_chars": 2272
+    },
+    {
+      "id": "1000170645",
+      "seconds": 15.7,
+      "input_tokens": 2761,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Специалист по контекстной рекламе для работы с международными клиентами",
+        "company": "E-Promo",
+        "grade": "unknown",
+        "stack": [
+          "Google Ads",
+          "Яндекс Директ",
+          "Google Analytics",
+          "Яндекс.Метрика",
+          "AppsFlyer",
+          "Adjust",
+          "Campaign Manager 360"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Санкт-Петербург"
+      },
+      "output_tokens": 771,
+      "thinking_chars": 1948
+    },
+    {
+      "id": "1000170282",
+      "seconds": 28.7,
+      "input_tokens": 2828,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Ведущий экономист отдела доходов и цен",
+        "company": "Третьяковская галерея",
+        "grade": "unknown",
+        "stack": [
+          "1C: ERP",
+          "Контур Диадок",
+          "МИС/КАМИС",
+          "БОР. Культура",
+          "Хайвэй"
+        ],
+        "salary_from": 139000,
+        "salary_to": 139000,
+        "currency": "RUB",
+        "work_format": "unknown",
+        "location": "Москва"
+      },
+      "output_tokens": 1348,
+      "thinking_chars": 3381
+    }
+  ]
+}
