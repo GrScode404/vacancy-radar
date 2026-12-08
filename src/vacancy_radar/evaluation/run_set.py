@@ -19,7 +19,12 @@ from vacancy_radar.db import connect
 from vacancy_radar.evaluation.dev_set import DEV_IDS
 from vacancy_radar.evaluation.gold_template import GOLD_IDS
 from vacancy_radar.evaluation.sources import load_sources
-from vacancy_radar.extraction.llm import MODEL_NAME, extract, make_extractor
+from vacancy_radar.extraction.llm import (
+    MAX_OUTPUT_TOKENS,
+    MODEL_NAME,
+    extract,
+    make_extractor,
+)
 from vacancy_radar.extraction.prompt import SYSTEM_PROMPT
 
 # Набор → (id вакансий в порядке прогона, папка для результатов).
@@ -106,6 +111,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         "label": args.label,
         "set": args.set_name,
         "model": MODEL_NAME,
+        "num_predict": MAX_OUTPUT_TOKENS,
         "reasoning": args.reasoning,
         "prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:12],
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),

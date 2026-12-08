@@ -11,6 +11,10 @@ from vacancy_radar.extraction.prompt import build_messages
 from vacancy_radar.extraction.schema import Vacancy
 
 MODEL_NAME = "qwen3:8b"
+# Предел выходных токенов (размышление + JSON). Нормальный ответ — до ~1 350;
+# без предела зацикленное размышление идёт бесконечно: при переполнении окна
+# Ollama сдвигает контекст и генерирует дальше (эталон, 33 000+ токенов).
+MAX_OUTPUT_TOKENS = 4096
 
 
 @dataclass(frozen=True)
@@ -34,6 +38,7 @@ def make_extractor(
         model_provider="ollama",
         temperature=0,
         num_ctx=16384,
+        num_predict=MAX_OUTPUT_TOKENS,
         reasoning=reasoning,
     )
     return model.with_structured_output(Vacancy, include_raw=True)
