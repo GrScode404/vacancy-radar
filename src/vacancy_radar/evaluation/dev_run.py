@@ -36,17 +36,27 @@ def _parse_args(argv: Sequence[str] | None = None) -> tuple[str, bool]:
     return args.label, args.reasoning
 
 
+def _render_thinking(label: str, thinking: dict[str, str]) -> str:
+    """Размышления модели по вакансиям — Markdown, чтобы читать глазами."""
+    parts = [f"# Размышления модели: {label}"]
+    for vacancy_id, text in thinking.items():
+        parts.append(f"## {vacancy_id}\n\n{text.strip()}")
+    return "\n\n".join(parts) + "\n"
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     label, reasoning = _parse_args(argv)
     path = _RUNS_DIR / f"{label}.json"
-    if path.exists():
-        raise SystemExit(f"{path} уже есть — возьми новую метку")
+    thinking_path = _RUNS_DIR / f"{label}.thinking.md"
+    if path.exists() or thinking_path.exists():
+        raise SystemExit(f"прогон {label} уже есть — возьми новую метку")
 
     with connect() as conn:
         sources = load_sources(conn, DEV_IDS)
 
     extractor = make_extractor(reasoning=reasoning)
     results: list[dict[str, Any]] = []
+    thinking: dict[str, str] = {}
     for source in sources:
         start = time.perf_counter()
         r = extract(extractor, source.raw_text)
@@ -64,6 +74,8 @@ def main(argv: Sequence[str] | None = None) -> None:
                 "thinking_chars": len(r.thinking),
             }
         )
+        if r.thinking:
+            thinking[source.external_id] = r.thinking
         print(f"{source.external_id}: {seconds} с, ошибка: {r.error is not None}")
 
     run = {
@@ -78,6 +90,9 @@ def main(argv: Sequence[str] | None = None) -> None:
     text = json.dumps(run, ensure_ascii=False, indent=2)
     path.write_text(text + "\n", encoding="utf-8")
     print(f"Результат: {path}")
+    if thinking:
+        thinking_path.write_text(_render_thinking(label, thinking), encoding="utf-8")
+        print(f"Размышления: {thinking_path}")
 
 
 if __name__ == "__main__":
