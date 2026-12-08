@@ -140,128 +140,128 @@
   url: "https://career.habr.com/vacancies/1000170236"
   hash: "fa381bd20258e35fd653c904f63b5b96346030db1da309eacd514a151c7109ac"
   title: "Инженер по тестированию (Python / API) / QA Engineer"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "IBS"
+  grade: junior
+  stack: [Python, pytest, SQL, PostgreSQL, Kibana, requests, aiohttp, Git]
+  salary_from: null
+  salary_to: null
+  currency: null
+  work_format: remote
+  location: "Москва"
 
 - id: "1000170231"
   url: "https://career.habr.com/vacancies/1000170231"
   hash: "b5abb8b8d27fc603c0b0c38258b6e6460ec861ae34851ecd62a4680e43a5841a"
   title: "Инженер по нагрузочному тестированию (JMeter) / Performance QA Engineer"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "IBS"
+  grade: junior
+  stack: [JMeter, Grafana, Prometheus, Linux, SQL, Python, Shell, Kafka, RabbitMQ, Kubernetes, OpenShift]
+  salary_from: null
+  salary_to: null
+  currency: null
+  work_format: remote
+  location: "Москва"
 
 - id: "1000153847"
   url: "https://career.habr.com/vacancies/1000153847"
   hash: "78d12fdccb3ed5baf0117e8c0ca104ac6105af3bbf0970115c621435bb2e667e"
   title: "Automation QA Engineer\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b\u200b in Python"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "Marfatech"  # в тексте — MarfaTech
+  grade: middle
+  stack: [Python, pytest, requests, Selenium, Moon, Linux, Docker, Docker Compose, Kubernetes, Jenkins, GitLab, GitLab CI, MySQL, Redis, ClickHouse]
+  salary_from: null
+  salary_to: null
+  currency: null
+  work_format: remote
+  location: "Москва"
 
 - id: "1000167594"
   url: "https://career.habr.com/vacancies/1000167594"
   hash: "6aa4665ade31237c80164e8ed84a8d40ecbf4ae6c329fa62811cbb433cc1b546"
   title: "Team Lead команды разработки"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "Альфа-Деньги"
+  grade: lead
+  stack: [Jira, PHP]
+  salary_from: null
+  salary_to: null
+  currency: null
+  work_format: remote
+  location: "Москва; Санкт-Петербург; Новосибирск"
 
 - id: "1000164629"
   url: "https://career.habr.com/vacancies/1000164629"
   hash: "d1c34ccb7c59b74a4cd52a07a8172f61bdfefd0315b1dd1a50a9ab5080a62e25"
   title: "Техлид в команду высокоточных цифровых дорожных карт"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "Navio"
+  grade: lead
+  stack: [Python, PyTorch, C++]
+  salary_from: null
+  salary_to: null
+  currency: null
+  work_format: unknown
+  location: "Москва"
 
 - id: "1000170262"
   url: "https://career.habr.com/vacancies/1000170262"
   hash: "5db161f0cebb8da1358dc5d968be981dbed33c44097e53b4cff6aefabccc339c"
   title: "Системный аналитик 1С"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "MARSHALL"
+  grade: unknown
+  stack: [1С, 1С:ERP, СКД, Gherkin]
+  salary_from: null
+  salary_to: null
+  currency: null
+  work_format: remote 
+  location: "Санкт-Петербург"
 
 - id: "1000168310"
   url: "https://career.habr.com/vacancies/1000168310"
   hash: "5a37ef5e0af0600d594f2ff058f8a4c12e3f2b854d3ff9f72ba00325ac592f33"
   title: "IT Product менеджер (Финансы)"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "Вкусно — и точка"
+  grade: unknown
+  stack: [Oracle]  # только в тегах; в тексте технологий нет
+  salary_from: null
+  salary_to: null
+  currency: null
+  work_format: hybrid
+  location: "Москва"
 
 - id: "1000170166"
   url: "https://career.habr.com/vacancies/1000170166"
   hash: "0fb3be11deee49f5f6b142a95e2cd40e260f50dc9fc1f41d8fad1ec0f4c988f9"
   title: "Мастер по ремонту оборудования"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "ЕВРАЗ"  # в тексте — «ЕВРАЗ Ванадий Тула»
+  grade: unknown
+  stack: []
+  salary_from: null # 30 000 руб. — бонус «Приведи друга», не зарплата
+  salary_to: null
+  currency: null
+  work_format: office
+  location: "Тула"
 
 - id: "1000170702"
   url: "https://career.habr.com/vacancies/1000170702"
   hash: "c76ff62c64219e86f73dc198c25f671000964414c0d2e76ceec61d931359edb9"
   title: "Оператор контактного центра (исходящие, тёплые звонки)"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "FIT SERVICE"
+  grade: unknown
+  stack: []
+  salary_from: null # «стабильная заработная плата + бонусы» — без числа
+  salary_to: null
+  currency: null
+  work_format: remote
+  location: "Новосибирск"
 
 - id: "1000170224"
   url: "https://career.habr.com/vacancies/1000170224"
   hash: "652e2e73b71d9e89bf4145b4e40d1b3dfa9e82494ea2400ed697c40f90362525"
   title: "Стажер в медицинский отдел (Medical Affairs, Женское здоровье)"
-  company: TODO
-  grade: TODO  # junior / middle / senior / lead / unknown
-  stack: TODO  # [Python, PostgreSQL]; нет технологий — []
-  salary_from: TODO  # целое число или null
-  salary_to: TODO  # целое число или null
-  currency: TODO  # RUB / USD / EUR или null
-  work_format: TODO  # remote / hybrid / office / unknown
-  location: TODO  # "Москва; Вологда" или null
+  company: "Abbott"
+  grade: junior  # тег Intern
+  stack: [PowerPoint, PubMed, Google Scholar]
+  salary_from:  null  # «оплачиваемая программа стажировки» — без числа; 12 месяцев — срок
+  salary_to: null
+  currency: null
+  work_format: unknown
+  location: "Москва"
