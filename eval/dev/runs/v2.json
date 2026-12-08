@@ -1,0 +1,230 @@
+{
+  "label": "v2",
+  "model": "qwen3:8b",
+  "prompt_sha256": "01640b2def02",
+  "created_at": "2026-12-08T12:25:20+00:00",
+  "results": [
+    {
+      "id": "1000170621",
+      "seconds": 11.1,
+      "input_tokens": 2230,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Backend-разработчик (Python/Django)",
+        "company": "ТЛ Групп",
+        "grade": "junior",
+        "stack": [
+          "Django",
+          "Linux",
+          "Python",
+          "Git",
+          "SQL",
+          "Postman/curl",
+          "Docker",
+          "FastAPI"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва"
+      }
+    },
+    {
+      "id": "1000166709",
+      "seconds": 2.9,
+      "input_tokens": 2400,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Senior DevOps-инженер",
+        "company": "AGIMA",
+        "grade": "senior",
+        "stack": [
+          "Python",
+          "Bash",
+          "Docker",
+          "Linux",
+          "MySQL",
+          "PostgreSQL",
+          "Apache Kafka",
+          "Kubernetes",
+          "CI/CD"
+        ],
+        "salary_from": null,
+        "salary_to": 240000,
+        "currency": "RUB",
+        "work_format": "remote",
+        "location": "Москва"
+      }
+    },
+    {
+      "id": "1000169767",
+      "seconds": 3.1,
+      "input_tokens": 2834,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Технический лидер команды (php)",
+        "company": "СберЗдоровье",
+        "grade": "lead",
+        "stack": [
+          "PHP",
+          "Symfony",
+          "Laravel",
+          "Go",
+          "Python",
+          "RabbitMQ",
+          "Kafka",
+          "Redis",
+          "PostgreSQL"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва"
+      }
+    },
+    {
+      "id": "1000170228",
+      "seconds": 5.3,
+      "input_tokens": 2351,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Инженер-тестировщик (ручное тестирование / API)",
+        "company": "IBS",
+        "grade": "middle",
+        "stack": [
+          "API",
+          "REST",
+          "Jira",
+          "YouTrack",
+          "Postman",
+          "Swagger",
+          "DevTools",
+          "Kibana",
+          "SQL",
+          "HTTP",
+          "HTTP методы",
+          "HTTP коды статусов",
+          "HTTP заголовки",
+          "бэкенд",
+          "ERP-система",
+          "HR-продукт",
+          "баг-трекинг",
+          "тест-кейсы",
+          "тестирование API",
+          "тестирование REST",
+          "тестирование бэкенда",
+          "тестирование фронтенда",
+          "тестирование бизнес-логики",
+          "логи",
+          "базы данных",
+          "тестирование сложных систем"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва"
+      }
+    },
+    {
+      "id": "1000169740",
+      "seconds": 3.7,
+      "input_tokens": 2628,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Старший VFX-художник (UE5)",
+        "company": "Леста Игры",
+        "grade": "senior",
+        "stack": [
+          "3ds Max",
+          "Houdini",
+          "Blender",
+          "Maya",
+          "Adobe Photoshop",
+          "Substance Designer",
+          "Git",
+          "UE5",
+          "Blueprint",
+          "Unreal Insights",
+          "Flipbook",
+          "Houdini FX",
+          "EmberGen"
+        ],
+        "salary_from": 500,
+        "salary_to": 1000,
+        "currency": "ед.",
+        "work_format": "office",
+        "location": "Москва"
+      }
+    },
+    {
+      "id": "1000170185",
+      "seconds": 2.3,
+      "input_tokens": 1936,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Главный специалист по отоплению, вентиляции и кондиционированию (ОВиК)",
+        "company": "Капитал Груп",
+        "grade": "unknown",
+        "stack": [],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "office",
+        "location": "Москва"
+      }
+    },
+    {
+      "id": "1000170139",
+      "seconds": 2.1,
+      "input_tokens": 1860,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Слесарь по обслуживанию и ремонту оборудования",
+        "company": "ЕВРАЗ",
+        "grade": "unknown",
+        "stack": [],
+        "salary_from": null,
+        "salary_to": 262000,
+        "currency": "RUB",
+        "work_format": "office",
+        "location": "Качканар"
+      }
+    },
+    {
+      "id": "1000170645",
+      "seconds": 3.5,
+      "input_tokens": 2415,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Специалист по контекстной рекламе для работы с международными клиентами",
+        "company": "E-Promo",
+        "grade": "unknown",
+        "stack": [
+          "Яндекс.Метрика",
+          "Google Ads",
+          "Контекстная реклама",
+          "Google Analytics",
+          "AppsFlyer",
+          "Adjust",
+          "Campaign Manager 360"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Санкт-Петербург"
+      }
+    }
+  ]
+}
