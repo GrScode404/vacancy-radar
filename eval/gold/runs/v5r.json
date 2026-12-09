@@ -1,0 +1,584 @@
+{
+  "label": "v5r",
+  "set": "gold",
+  "model": "qwen3:8b",
+  "num_predict": 4096,
+  "reasoning": true,
+  "prompt_sha256": "2535392b7c1a",
+  "created_at": "2026-12-09T08:05:12+00:00",
+  "results": [
+    {
+      "id": "1000168291",
+      "seconds": 27.8,
+      "input_tokens": 2688,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Тимлид разработки в команду DWH",
+        "company": "Авито",
+        "grade": "lead",
+        "stack": [
+          "Java",
+          "Apache Flink",
+          "Apache Kafka",
+          "Python",
+          "Kubernetes",
+          "Apache Paimon",
+          "Kafka Streams",
+          "Spark Streaming"
+        ],
+        "salary_from": 500000,
+        "salary_to": null,
+        "currency": "RUB",
+        "work_format": "remote",
+        "location": "Москва"
+      },
+      "output_tokens": 962,
+      "thinking_chars": 2701
+    },
+    {
+      "id": "1000170174",
+      "seconds": 36.9,
+      "input_tokens": 2471,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Frontend разработчик",
+        "company": "Инфраструктурная сервисная компания",
+        "grade": "unknown",
+        "stack": [
+          "React",
+          "Redux",
+          "TypeScript",
+          "Java",
+          "PostgreSQL",
+          "Kubernetes",
+          "HTML5",
+          "CSS3",
+          "JS",
+          "kendo",
+          "d3",
+          "c3",
+          "i18n",
+          "jest",
+          "Selenium",
+          "Protractor"
+        ],
+        "salary_from": 200000,
+        "salary_to": 300000,
+        "currency": "RUB",
+        "work_format": "hybrid",
+        "location": "Москва"
+      },
+      "output_tokens": 1948,
+      "thinking_chars": 5554
+    },
+    {
+      "id": "1000166519",
+      "seconds": 18.5,
+      "input_tokens": 2907,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "1C Developer",
+        "company": "Aston",
+        "grade": "middle",
+        "stack": [
+          "1C",
+          "БУХ",
+          "ЗУП",
+          "ЕРП",
+          "УТ",
+          "ДО",
+          "УХ",
+          "БСП"
+        ],
+        "salary_from": 70000,
+        "salary_to": 104000,
+        "currency": "RUB",
+        "work_format": "remote",
+        "location": "Москва; Санкт-Петербург; Казань; Нижний Новгород; Самара"
+      },
+      "output_tokens": 944,
+      "thinking_chars": 2268
+    },
+    {
+      "id": "1000167775",
+      "seconds": 15.0,
+      "input_tokens": 2480,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "PHP-разработчик (Symfony)",
+        "company": "AGIMA",
+        "grade": "senior",
+        "stack": [
+          "PHP",
+          "Symfony",
+          "Bitrix",
+          "PostgreSQL",
+          "Redis",
+          "Docker",
+          "GitLab CI/CD",
+          "Nginx",
+          "retailCRM",
+          "Manzana",
+          "кассовым ПО",
+          "SMS-сервисы",
+          "Firebase",
+          "Sendsay"
+        ],
+        "salary_from": null,
+        "salary_to": 260000,
+        "currency": "RUB",
+        "work_format": "hybrid",
+        "location": "Москва"
+      },
+      "output_tokens": 781,
+      "thinking_chars": 1949
+    },
+    {
+      "id": "1000166280",
+      "seconds": 16.6,
+      "input_tokens": 2647,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "C++ разработчик в offensive security (Windows)Red team",
+        "company": "СПЕЦПО",
+        "grade": "middle",
+        "stack": [
+          "LLVM",
+          "Powershell",
+          "Win32 API",
+          "Python",
+          "Assembler",
+          "IDA Pro",
+          "Ghidra",
+          "Windows API",
+          "C++",
+          "C",
+          "MASM",
+          "NET",
+          "C#",
+          "Binja"
+        ],
+        "salary_from": 200000,
+        "salary_to": 250000,
+        "currency": "RUB",
+        "work_format": "office",
+        "location": "Санкт-Петербург"
+      },
+      "output_tokens": 868,
+      "thinking_chars": 2062
+    },
+    {
+      "id": "1000167600",
+      "seconds": 13.3,
+      "input_tokens": 2632,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Senior разработчик C#/.NET (криптца)",
+        "company": "Vital Partners",
+        "grade": "lead",
+        "stack": [
+          "C#/.NET",
+          "MS SQL Server",
+          "PostgreSQL",
+          "Linux",
+          "Windows",
+          "C/C++",
+          "ASP.NET"
+        ],
+        "salary_from": 300000,
+        "salary_to": null,
+        "currency": "RUB",
+        "work_format": "office",
+        "location": "Москва"
+      },
+      "output_tokens": 643,
+      "thinking_chars": 1633
+    },
+    {
+      "id": "1000170641",
+      "seconds": 24.2,
+      "input_tokens": 4791,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Специалист по информационной безопасности (ГИС)",
+        "company": "Ростелеком",
+        "grade": "senior",
+        "stack": [
+          "Linux",
+          "Windows Server",
+          "Active Directory",
+          "PostgreSQL",
+          "Kafka",
+          "Redis",
+          "Nginx",
+          "контейнеризация",
+          "Kubernetes",
+          "WAF",
+          "SIEM",
+          "IDS/IPS",
+          "PAM",
+          "DLP",
+          "EDR",
+          "сканеры уязвимостей",
+          "средства управления секретами",
+          "SAST/DAST/SCA",
+          "1С",
+          "TMS",
+          "ЕСИА",
+          "СМЭВ",
+          "ЕПГУ",
+          "ViPNet",
+          "Континент",
+          "КриптоПро",
+          "Secret Net",
+          "Dallas Lock",
+          "UserGate",
+          "Positive Technologies",
+          "Solar"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "unknown",
+        "location": "Москва"
+      },
+      "output_tokens": 1119,
+      "thinking_chars": 2544
+    },
+    {
+      "id": "1000170640",
+      "seconds": 21.5,
+      "input_tokens": 2591,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Методолог по информационной безопасности (направление аналитики и контроля)",
+        "company": "Ростелеком",
+        "grade": "senior",
+        "stack": [],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "unknown",
+        "location": "Москва"
+      },
+      "output_tokens": 1096,
+      "thinking_chars": 3208
+    },
+    {
+      "id": "1000170275",
+      "seconds": 17.8,
+      "input_tokens": 2807,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Системный аналитик",
+        "company": "Московский международный университет",
+        "grade": "unknown",
+        "stack": [
+          "SQL",
+          "Базы данных",
+          "Excel",
+          "Google Sheets",
+          "Photoshop",
+          "Google Apps Script",
+          "VBA",
+          "нейросети"
+        ],
+        "salary_from": 150000,
+        "salary_to": 150000,
+        "currency": "RUB",
+        "work_format": "unknown",
+        "location": "Москва"
+      },
+      "output_tokens": 845,
+      "thinking_chars": 2299
+    },
+    {
+      "id": "1000170270",
+      "seconds": 21.3,
+      "input_tokens": 2820,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Специалист по работе с данными",
+        "company": "Московский международный университет",
+        "grade": "unknown",
+        "stack": [
+          "Microsoft Excel",
+          "Microsoft Word",
+          "Adobe Photoshop",
+          "Google Sheets",
+          "Google Apps Script",
+          "VBA"
+        ],
+        "salary_from": 150000,
+        "salary_to": 150000,
+        "currency": "RUB",
+        "work_format": "office",
+        "location": "Москва"
+      },
+      "output_tokens": 965,
+      "thinking_chars": 2716
+    },
+    {
+      "id": "1000170236",
+      "seconds": 13.9,
+      "input_tokens": 2841,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Инженер по тестированию (Python / API) / QA Engineer",
+        "company": "IBS",
+        "grade": "junior",
+        "stack": [
+          "Python",
+          "PostgreSQL",
+          "PyTest",
+          "SQL",
+          "JSON",
+          "Kibana",
+          "Git",
+          "HTTP",
+          "requests",
+          "aiohttp"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва"
+      },
+      "output_tokens": 646,
+      "thinking_chars": 1644
+    },
+    {
+      "id": "1000170231",
+      "seconds": 16.8,
+      "input_tokens": 2903,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Инженер по нагрузочному тестированию (JMeter) / Performance QA Engineer",
+        "company": "IBS",
+        "grade": "junior",
+        "stack": [
+          "Apache JMeter",
+          "Grafana",
+          "Prometheus",
+          "Linux",
+          "SQL",
+          "Python",
+          "Kafka",
+          "RabbitMQ",
+          "Kubernetes",
+          "OpenShift"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва"
+      },
+      "output_tokens": 837,
+      "thinking_chars": 2270
+    },
+    {
+      "id": "1000153847",
+      "seconds": 12.5,
+      "input_tokens": 2651,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Automation QA Engineer​​​​​​​​​​​​​​ in Python",
+        "company": "Marfatech",
+        "grade": "middle",
+        "stack": [
+          "Python",
+          "Pytest",
+          "Selenium",
+          "Moon",
+          "Linux",
+          "Docker",
+          "Jenkins",
+          "Gitlab"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва"
+      },
+      "output_tokens": 626,
+      "thinking_chars": 1637
+    },
+    {
+      "id": "1000167594",
+      "seconds": 12.1,
+      "input_tokens": 3023,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Team Lead команды разработки",
+        "company": "Альфа-Деньги",
+        "grade": "lead",
+        "stack": [
+          "Rest",
+          "API",
+          "Фронт",
+          "бек",
+          "PHP",
+          "Kanban"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Москва; Санкт-Петербург; Новосибирск"
+      },
+      "output_tokens": 587,
+      "thinking_chars": 1473
+    },
+    {
+      "id": "1000164629",
+      "seconds": 17.6,
+      "input_tokens": 2691,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Техлид в команду высокоточных цифровых дорожных карт",
+        "company": "Navio",
+        "grade": "lead",
+        "stack": [
+          "Python",
+          "Машинное обучение",
+          "Deep Learning",
+          "Нейронные сети",
+          "PyTorch",
+          "Компьютерное зрение"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "unknown",
+        "location": "Москва"
+      },
+      "output_tokens": 818,
+      "thinking_chars": 2253
+    },
+    {
+      "id": "1000170262",
+      "seconds": 16.6,
+      "input_tokens": 2903,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Системный аналитик 1С",
+        "company": "MARSHALL",
+        "grade": "unknown",
+        "stack": [
+          "1C:ERP",
+          "Gherkin",
+          "СКД",
+          "ЭДО"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Санкт-Петербург"
+      },
+      "output_tokens": 782,
+      "thinking_chars": 2093
+    },
+    {
+      "id": "1000168310",
+      "seconds": 15.5,
+      "input_tokens": 2295,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "IT Product менеджер (Финансы)",
+        "company": "Вкусно — и точка",
+        "grade": "unknown",
+        "stack": [],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "hybrid",
+        "location": "Москва"
+      },
+      "output_tokens": 618,
+      "thinking_chars": 1669
+    },
+    {
+      "id": "1000170166",
+      "seconds": 11.0,
+      "input_tokens": 2394,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Мастер по ремонту оборудования",
+        "company": "ЕВРАЗ",
+        "grade": "unknown",
+        "stack": [],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "unknown",
+        "location": "Тула"
+      },
+      "output_tokens": 526,
+      "thinking_chars": 1393
+    },
+    {
+      "id": "1000170702",
+      "seconds": 14.3,
+      "input_tokens": 2273,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Оператор контактного центра (исходящие, тёплые звонки)",
+        "company": "FIT SERVICE",
+        "grade": "unknown",
+        "stack": [],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "remote",
+        "location": "Новосибирск"
+      },
+      "output_tokens": 688,
+      "thinking_chars": 1906
+    },
+    {
+      "id": "1000170224",
+      "seconds": 13.2,
+      "input_tokens": 2574,
+      "error": null,
+      "raw": null,
+      "vacancy": {
+        "title": "Стажер в медицинский отдел (Medical Affairs, Женское здоровье)",
+        "company": "Abbott",
+        "grade": "junior",
+        "stack": [
+          "Microsoft PowerPoint"
+        ],
+        "salary_from": null,
+        "salary_to": null,
+        "currency": null,
+        "work_format": "unknown",
+        "location": "Москва"
+      },
+      "output_tokens": 615,
+      "thinking_chars": 1686
+    }
+  ]
+}
