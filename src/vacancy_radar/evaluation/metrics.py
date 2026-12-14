@@ -18,7 +18,7 @@ def norm_text(value: str | None) -> str | None:
 
 
 def norm_stack(items: list[str]) -> set[str]:
-    """stack до словаря: только обрезка пробелов и casefold, пустые — прочь."""
+    """stack: обрезка пробелов и casefold, пустые — прочь."""
     return {s for s in (item.strip().casefold() for item in items) if s}
 
 
