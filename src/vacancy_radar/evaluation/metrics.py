@@ -102,13 +102,24 @@ class StackScore:
         return 2 * p * r / (p + r) if p + r else 0.0
 
 
-def stack_score(pairs: Sequence[Pair]) -> StackScore:
-    """Micro P / R / F1: TP / FP / FN суммируются по всем вакансиям."""
+def stack_score(
+    pairs: Sequence[Pair],
+    normalize: Callable[[list[str]], list[str]] | None = None,
+) -> StackScore:
+    """Micro P / R / F1: TP / FP / FN суммируются по всем вакансиям.
+
+    normalize — нормализация ответа модели (эталон уже нормализован); None — без неё.
+    """
     tp = fp = fn = empty_correct = empty_total = 0
     diffs: list[StackDiff] = []
     for pair in pairs:
         gold = norm_stack(pair.gold.stack)
-        pred = set() if pair.pred is None else norm_stack(pair.pred.stack)
+        if pair.pred is None:
+            pred = set()
+        elif normalize is None:
+            pred = norm_stack(pair.pred.stack)
+        else:
+            pred = norm_stack(normalize(pair.pred.stack))
         tp += len(gold & pred)
         fp += len(pred - gold)
         fn += len(gold - pred)
