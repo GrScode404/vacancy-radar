@@ -52,6 +52,27 @@ _ALIASES: dict[str, str] = {
     "c3": "C3.js",
 }
 
+# Конфигурации 1С: сокращение или название → каноничное (labeling-rules.md, «1С»).
+# Ключи — после casefold.
+_1C_CONFIGS = {
+    "бух": "Бухгалтерия",
+    "бп": "Бухгалтерия",
+    "бухгалтерия": "Бухгалтерия",
+    "зуп": "ЗУП",
+    "ерп": "ERP",
+    "erp": "ERP",
+    "ут": "УТ",
+    "до": "Документооборот",
+    "документооборот": "Документооборот",
+    "ух": "УХ",
+}
+
+# «1С», «1C» (латиницей), «1С: ERP 2.5», «1С Бухгалтерия», «1С-Битрикс».
+_1C = re.compile(r"1[cс]([\s:-].*)?", re.IGNORECASE)
+# Версия или платформа вместо конфигурации: «8.3», «Предприятие 8.x».
+_1C_PLATFORM = re.compile(r"(предприятие)?\s*[\d.x]*", re.IGNORECASE)
+_VERSION = re.compile(r"\s+[\d.x]+$", re.IGNORECASE)
+
 # «Apache Kafka» → «Kafka»; «Apache» само по себе не трогаем.
 _APACHE = re.compile(r"apache\s+(.+)", re.IGNORECASE)
 
@@ -69,22 +90,52 @@ def _split(item: str) -> list[str]:
     return [part for part in (_clean(p) for p in item.split("/")) if part]
 
 
+def _fix_1c(item: str) -> str:
+    """Написание 1С: кириллицей, конфигурация через двоеточие, без версий."""
+    match = _1C.fullmatch(item)
+    if match is None:
+        return item
+    rest = match.group(1) or ""
+    if rest.startswith("-"):  # «1С-Битрикс» — дальше по словарю
+        return "1С" + rest
+    rest = _VERSION.sub("", rest.lstrip(" :").strip())
+    if _1C_PLATFORM.fullmatch(rest):
+        return "1С"
+    return "1С:" + _1C_CONFIGS.get(rest.casefold(), rest)
+
+
 def _canonical(item: str) -> str:
-    """Убрать префикс Apache, затем заменить по словарю."""
+    """Написание 1С, префикс Apache, затем словарь."""
+    item = _fix_1c(item)
     if match := _APACHE.fullmatch(item):
         item = match.group(1)
     return _ALIASES.get(item.casefold(), item)
 
 
-def normalize_stack(items: list[str]) -> list[str]:
-    """Нормализовать список технологий; повторы убрать, порядок сохранить."""
+def _is_1c(name: str) -> bool:
+    return name == "1С" or name.startswith("1С:")
+
+
+def _with_1c(name: str) -> str:
+    """«ЗУП» → «1С:ЗУП», если это сокращение конфигурации; иначе как есть."""
+    config = _1C_CONFIGS.get(name.casefold())
+    return name if config is None else "1С:" + config
+
+
+def normalize_stack(items: list[str], *, context_1c: bool = True) -> list[str]:
+    """Нормализовать список технологий; повторы убрать, порядок сохранить.
+
+    context_1c: если в списке есть 1С, голые сокращения конфигураций
+    («ЗУП», «ДО») становятся «1С:…». Выключается для замера вклада правила.
+    """
+    names = [_canonical(p) for raw in items for p in _split(_clean(raw))]
+    if context_1c and any(_is_1c(name) for name in names):
+        names = [_with_1c(name) for name in names]
     result: list[str] = []
     seen: set[str] = set()
-    for raw in items:
-        for part in _split(_clean(raw)):
-            name = _canonical(part)
-            key = name.casefold()
-            if name and key not in seen:
-                seen.add(key)
-                result.append(name)
+    for name in names:
+        key = name.casefold()
+        if name and key not in seen:
+            seen.add(key)
+            result.append(name)
     return result
