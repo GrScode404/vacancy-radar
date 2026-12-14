@@ -13,7 +13,44 @@ _NO_SPLIT = frozenset({"pl/sql", "ci/cd", "tcp/ip", "ids/ips", "мис/ками�
 
 # Синонимы и варианты написания → каноничное название. Ключи — после casefold.
 # Заполняется во втором куске.
-_ALIASES: dict[str, str] = {}
+_ALIASES: dict[str, str] = {
+    # Правила разметки (labeling-rules.md, «Нормализация»).
+    "k8s": "Kubernetes",
+    "js": "JavaScript",
+    "net": ".NET",
+    "binja": "Binary Ninja",
+    "win32 api": "WinAPI",
+    "windows api": "WinAPI",
+    "html5": "HTML",
+    "css3": "CSS",
+    "pytest": "pytest",
+    "gitlab ci/cd": "GitLab CI",
+    "microsoft word": "Word",
+    "microsoft excel": "Excel",
+    "microsoft powerpoint": "PowerPoint",
+    "photoshop": "Adobe Photoshop",
+    "1с-битрикс": "Bitrix",
+    # Общеизвестные синонимы (не из наших вакансий).
+    "postgres": "PostgreSQL",
+    "golang": "Go",
+    "reactjs": "React",
+    "react.js": "React",
+    "nodejs": "Node.js",
+    "mssql": "MS SQL Server",
+    "ms sql": "MS SQL Server",
+    "microsoft sql server": "MS SQL Server",
+    # Отладочный набор.
+    "ue5": "Unreal Engine",
+    "ue4": "Unreal Engine",
+    "cm360": "Campaign Manager 360",
+    "campaign manager 360 (cm360)": "Campaign Manager 360",
+    "яндекс.метрика": "Яндекс Метрика",
+    "яндекс.директ": "Яндекс Директ",
+    # Эталон, одна вакансия (1000170174) — вклад завышен.
+    "kendo": "Kendo UI",
+    "d3": "D3.js",
+    "c3": "C3.js",
+}
 
 # «Apache Kafka» → «Kafka»; «Apache» само по себе не трогаем.
 _APACHE = re.compile(r"apache\s+(.+)", re.IGNORECASE)
