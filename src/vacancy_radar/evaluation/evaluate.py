@@ -8,6 +8,7 @@ import json
 from collections import Counter
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 from typing import Any, get_args
 
@@ -30,6 +31,7 @@ from vacancy_radar.evaluation.metrics import (
     stack_score,
 )
 from vacancy_radar.evaluation.sources import load_sources
+from vacancy_radar.extraction.normalize import normalize_stack
 from vacancy_radar.extraction.schema import Vacancy
 
 GOLD_PATH = Path("eval/gold_vacancies.yaml")
@@ -83,6 +85,13 @@ def load_gold(path: Path = GOLD_PATH) -> list[GoldItem]:
         items.append(GoldItem(item["id"], item["hash"], vacancy))
     if problems:
         raise SystemExit("разметка не проходит Vacancy:\n" + "\n".join(problems))
+    changed = [
+        f"{g.id}: {g.vacancy.stack} → {normalized}"
+        for g in items
+        if (normalized := normalize_stack(g.vacancy.stack)) != g.vacancy.stack
+    ]
+    if changed:
+        raise SystemExit("normalize_stack меняет эталон:\n" + "\n".join(changed))
     return items
 
 
@@ -151,6 +160,14 @@ _CONFUSION_KEYS: dict[str, Callable[[Vacancy], str]] = {
     "grade": lambda v: v.grade,
 }
 
+# Режимы нормализации stack в ответе модели; главный — MAIN_STACK_MODE.
+_STACK_MODES: dict[str, Callable[[list[str]], list[str]] | None] = {
+    "без нормализации": None,
+    "словарь": partial(normalize_stack, context_1c=False),
+    "словарь + 1С": normalize_stack,
+}
+MAIN_STACK_MODE = "словарь + 1С"
+
 
 def make_pairs(gold: Sequence[GoldItem], run: Run) -> list[Pair]:
     """Эталон и ответы прогона — парами по id."""
@@ -163,7 +180,7 @@ class Scores:
 
     run: Run
     errors: int
-    stack: StackScore
+    stack: dict[str, StackScore]  # режим нормализации → метрики
     salary: SalaryScore
     exact: dict[str, FieldScore]
     confusions: dict[str, Counter[tuple[str, str]]]
@@ -174,7 +191,7 @@ def score_run(gold: Sequence[GoldItem], run: Run) -> Scores:
     return Scores(
         run=run,
         errors=sum(p.pred is None for p in pairs),
-        stack=stack_score(pairs),
+        stack={mode: stack_score(pairs, f) for mode, f in _STACK_MODES.items()},
         salary=salary_score(pairs),
         exact={name: exact_score(pairs, key) for name, key in _EXACT_KEYS.items()},
         confusions={
@@ -213,6 +230,26 @@ def _exact_row(
     )
 
 
+def _stack_row(
+    mode: str,
+) -> tuple[Callable[["Scores"], str], Callable[["Scores"], float]]:
+    """Ячейка «F1 (P / R)» и число F1 для строки сводки по режиму stack."""
+
+    def cell(s: Scores) -> str:
+        st = s.stack[mode]
+        return f"{st.f1:.3f} ({st.precision:.3f} / {st.recall:.3f})"
+
+    return cell, lambda s: s.stack[mode].f1
+
+
+def _counts(st: StackScore) -> str:
+    return f"{st.tp} / {st.fp} / {st.fn}"
+
+
+def _empty(st: StackScore) -> str:
+    return f"{st.empty_correct}/{st.empty_total}"
+
+
 def _summary(scores: Sequence[Scores]) -> str:
     """Сводная таблица версий — строки в порядке критерия выбора."""
     with_delta = len(scores) == 2
@@ -237,10 +274,15 @@ def _summary(scores: Sequence[Scores]) -> str:
         lambda s: s.errors,
     )
     add("Упёрлись в предел", lambda s: ", ".join(s.run.hit_limit) or "—")
-    add("**stack F1**", lambda s: f"{s.stack.f1:.3f}", lambda s: s.stack.f1, "{:+.3f}")
-    add("stack P / R", lambda s: f"{s.stack.precision:.3f} / {s.stack.recall:.3f}")
-    add("stack TP / FP / FN", lambda s: f"{s.stack.tp} / {s.stack.fp} / {s.stack.fn}")
-    add("stack: [] верно", lambda s: f"{s.stack.empty_correct}/{s.stack.empty_total}")
+    for mode in _STACK_MODES:
+        name = f"stack F1 (P / R) — {mode}"
+        add(
+            f"**{name}**" if mode == MAIN_STACK_MODE else name,
+            *_stack_row(mode),
+            "{:+.3f}",
+        )
+    add("stack TP / FP / FN", lambda s: _counts(s.stack[MAIN_STACK_MODE]))
+    add("stack: [] верно", lambda s: _empty(s.stack[MAIN_STACK_MODE]))
     add(
         "**salary** (тройка)",
         lambda s: f"{s.salary.triple.correct}/{s.salary.triple.total}",
@@ -273,7 +315,7 @@ def _details(s: Scores) -> str:
     """Расхождения по полям одной версии — для разбора ошибок."""
     parts = [f"## {s.run.label}: расхождения"]
     lines: list[str] = []
-    for d in s.stack.diffs:
+    for d in s.stack[MAIN_STACK_MODE].diffs:
         if d.error:
             lines.append(f"- `{d.id}`: {PARSE_ERROR}")
         else:
@@ -288,7 +330,7 @@ def _details(s: Scores) -> str:
             f"- `{m.id}`: эталон {_fmt(m.gold)} → ответ {_fmt(m.pred)}"
             for m in score.mismatches
         ]
-        parts.append(f"### {field}\n\n" + ("\n".join(lines) or "нет"))
+        parts.append(f"### stack ({MAIN_STACK_MODE})\n\n")
         if field in s.confusions:
             parts.append(_confusion_table(s.confusions[field], field))
     return "\n\n".join(parts)
@@ -305,7 +347,9 @@ def render_report(scores: Sequence[Scores], changed: Sequence[str]) -> str:
     parts = [
         f"# Оценка на эталоне: {labels}",
         f"Эталон: {GOLD_PATH} ({len(GOLD_IDS)} вакансий). {texts}",
-        "stack сравнивается до словаря синонимов (только регистр и пробелы).",
+        "stack: ответ модели нормализуется `normalize_stack` (три режима в сводке, "
+        f"расхождения — для «{MAIN_STACK_MODE}»); эталон не нормализуется — "
+        "проверено, что нормализация его не меняет.",
         _summary(scores),
         *(_details(s) for s in scores),
     ]
