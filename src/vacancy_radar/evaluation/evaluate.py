@@ -322,7 +322,7 @@ def _details(s: Scores) -> str:
             lines.append(
                 f"- `{d.id}`: упущено: {_fmt(d.missed)}; лишнее: {_fmt(d.extra)}"
             )
-    parts.append("### stack\n\n" + ("\n".join(lines) or "нет"))
+    parts.append(f"### stack ({MAIN_STACK_MODE})\n\n" + ("\n".join(lines) or "нет"))
 
     fields = {"salary": s.salary.triple, **s.exact}
     for field, score in fields.items():
@@ -330,7 +330,7 @@ def _details(s: Scores) -> str:
             f"- `{m.id}`: эталон {_fmt(m.gold)} → ответ {_fmt(m.pred)}"
             for m in score.mismatches
         ]
-        parts.append(f"### stack ({MAIN_STACK_MODE})\n\n")
+        parts.append(f"### {field}\n\n" + ("\n".join(lines) or "нет"))
         if field in s.confusions:
             parts.append(_confusion_table(s.confusions[field], field))
     return "\n\n".join(parts)
