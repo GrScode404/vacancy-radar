@@ -35,7 +35,7 @@
 - id: "1000166519"
   url: "https://career.habr.com/vacancies/1000166519"
   hash: "3bc46583572d0eb79ae5aa81848683f00c39a25ee5bc5d5c7c6e88f643914768"
-  title: "1С Developer"
+  title: "1C Developer"
   company: "Aston"
   grade: middle  # junior / middle / senior / lead / unknown
   stack: [1С, БСП, 1С:Бухгалтерия, 1С:ЗУП, 1С:ERP, 1С:УТ, 1С:Документооборот, 1С:УХ]
