@@ -87,3 +87,22 @@ def done_ids(
     with conn.transaction():
         rows = conn.execute(_DONE_SQL, params).fetchall()
     return {r[0] for r in rows}
+
+
+@dataclass(frozen=True, slots=True)
+class RawSource:
+    """Сырая вакансия — вход разбора. Имена = колонки raw_vacancies."""
+
+    id: int
+    raw_text: str
+    hash: str
+
+
+_RAW_SQL = "SELECT id, raw_text, hash FROM raw_vacancies ORDER BY id"
+
+
+def load_raw(conn: psycopg.Connection[tuple[Any, ...]]) -> list[RawSource]:
+    """Все сырые вакансии по порядку id — читаются один раз перед прогоном."""
+    with conn.transaction():
+        rows = conn.execute(_RAW_SQL).fetchall()
+    return [RawSource(*row) for row in rows]
