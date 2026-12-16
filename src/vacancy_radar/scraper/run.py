@@ -3,7 +3,6 @@
 import argparse
 import gzip
 import logging
-import os
 import zlib
 from collections import Counter
 from collections.abc import Sequence
@@ -15,6 +14,7 @@ import httpx
 import psycopg
 
 from vacancy_radar.db import connect
+from vacancy_radar.log_config import setup_logging
 from vacancy_radar.scraper.cache import needs_fetch, read_entry, write_entry
 from vacancy_radar.scraper.extract import extract_job_posting, is_archived
 from vacancy_radar.scraper.fetch import (
@@ -101,19 +101,6 @@ def _parse_args(argv: Sequence[str] | None = None) -> _Args:
     )
     args = parser.parse_args(argv)
     return _Args(limit=args.limit, refresh=args.refresh)
-
-
-def _configure_logging() -> None:
-    level = os.environ.get("LOG_LEVEL", "").strip().upper() or "INFO"
-    if level not in logging.getLevelNamesMapping():
-        raise SystemExit(
-            f"LOG_LEVEL={level!r}: ожидается DEBUG, INFO, WARNING или ERROR"
-        )
-    logging.basicConfig(
-        level=level, format="%(asctime)s %(levelname)s %(name)s: %(message)s"
-    )
-    # httpx пишет INFO на каждый запрос; прогресс показываем сами (_PROGRESS_EVERY)
-    logging.getLogger("httpx").setLevel(logging.WARNING)
 
 
 def _decompress_sitemap(content: bytes) -> bytes:
@@ -262,7 +249,7 @@ def _log_summary(counts: Counter[str]) -> None:
 
 def main() -> None:
     args = _parse_args()
-    _configure_logging()
+    setup_logging()
     counts: Counter[str] = Counter()
     try:
         with make_client() as client, connect() as conn:
