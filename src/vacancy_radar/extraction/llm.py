@@ -15,6 +15,10 @@ MODEL_NAME = "qwen3:8b"
 # без предела зацикленное размышление идёт бесконечно: при переполнении окна
 # Ollama сдвигает контекст и генерирует дальше (эталон, 33 000+ токенов).
 MAX_OUTPUT_TOKENS = 4096
+# Размышление перед ответом — настройка, выбранная на эталоне (v5r).
+# Одна константа и для умолчания make_extractor, и для extraction/run.py:
+# с ней же done_ids сравнивает строки vacancies и она же пишется в них.
+REASONING = True
 
 
 @dataclass(frozen=True)
@@ -30,12 +34,10 @@ class Extraction:
 
 
 def make_extractor(
-    model_name: str = MODEL_NAME, *, reasoning: bool = True
+    model_name: str = MODEL_NAME, *, reasoning: bool = REASONING
 ) -> Runnable[Any, Any]:
-    """Модель со structured output. Создаётся один раз на весь прогон.
+    """Модель со structured output. Создаётся один раз на весь прогон."""
 
-    reasoning=True по умолчанию — настройка, выбранная на эталоне (v5r).
-    """
     model = init_chat_model(
         model_name,
         model_provider="ollama",
