@@ -30,9 +30,12 @@ class Extraction:
 
 
 def make_extractor(
-    model_name: str = MODEL_NAME, *, reasoning: bool = False
+    model_name: str = MODEL_NAME, *, reasoning: bool = True
 ) -> Runnable[Any, Any]:
-    """Модель со structured output. Создаётся один раз на весь прогон."""
+    """Модель со structured output. Создаётся один раз на весь прогон.
+
+    reasoning=True по умолчанию — настройка, выбранная на эталоне (v5r).
+    """
     model = init_chat_model(
         model_name,
         model_provider="ollama",
