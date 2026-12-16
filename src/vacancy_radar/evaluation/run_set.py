@@ -6,7 +6,6 @@ dev — отладочный набор: по нему правим промпт
 """
 
 import argparse
-import hashlib
 import json
 import time
 from collections.abc import Sequence
@@ -25,7 +24,7 @@ from vacancy_radar.extraction.llm import (
     extract,
     make_extractor,
 )
-from vacancy_radar.extraction.prompt import SYSTEM_PROMPT
+from vacancy_radar.extraction.prompt import PROMPT_SHA256
 
 # Набор → (id вакансий в порядке прогона, папка для результатов).
 _SETS: dict[str, tuple[tuple[str, ...], Path]] = {
@@ -113,7 +112,7 @@ def main(argv: Sequence[str] | None = None) -> None:
         "model": MODEL_NAME,
         "num_predict": MAX_OUTPUT_TOKENS,
         "reasoning": args.reasoning,
-        "prompt_sha256": hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()[:12],
+        "prompt_sha256": PROMPT_SHA256[:12],
         "created_at": datetime.now(UTC).isoformat(timespec="seconds"),
         "results": results,
     }

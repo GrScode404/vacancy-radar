@@ -1,5 +1,6 @@
 """Промпт для разбора вакансии LLM (этап 2)."""
 
+import hashlib
 from typing import Literal, get_args, get_origin
 
 from langchain.messages import HumanMessage, SystemMessage
@@ -115,6 +116,10 @@ location:
 # Собирается один раз при импорте: поле без описания уронит импорт сразу,
 # а не первый вызов модели.
 SYSTEM_PROMPT = _SYSTEM_TEMPLATE.format(fields=render_fields(Vacancy))
+
+# Версия промпта: хеш собранного текста (не файла prompt.py — правка
+# комментария или кода сборки, не меняющая текст, версию не меняет).
+PROMPT_SHA256 = hashlib.sha256(SYSTEM_PROMPT.encode()).hexdigest()
 
 
 def build_messages(raw_text: str) -> list[SystemMessage | HumanMessage]:
