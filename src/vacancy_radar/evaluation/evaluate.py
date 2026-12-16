@@ -6,8 +6,8 @@
 import argparse
 import json
 from collections import Counter
-from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from collections.abc import Callable, Mapping, Sequence
+from dataclasses import dataclass, replace
 from functools import partial
 from pathlib import Path
 from typing import Any, get_args
@@ -30,7 +30,8 @@ from vacancy_radar.evaluation.metrics import (
     salary_score,
     stack_score,
 )
-from vacancy_radar.evaluation.sources import load_sources
+from vacancy_radar.evaluation.sources import Source, load_sources
+from vacancy_radar.extraction.assemble import Fields, assemble_fields
 from vacancy_radar.extraction.normalize import normalize_stack
 from vacancy_radar.extraction.schema import Vacancy
 
@@ -140,10 +141,8 @@ def load_run(label: str) -> Run:
     return Run(data["label"], data["prompt_sha256"], data["num_predict"], results)
 
 
-def changed_texts(gold: Sequence[GoldItem]) -> list[str]:
+def changed_texts(gold: Sequence[GoldItem], sources: Sequence[Source]) -> list[str]:
     """id вакансий, чей текст в базе изменился после разметки."""
-    with connect() as conn:
-        sources = load_sources(conn, [g.id for g in gold])
     return [g.id for g, s in zip(gold, sources, strict=True) if g.hash != s.hash]
 
 
@@ -172,6 +171,49 @@ MAIN_STACK_MODE = "словарь + 1С"
 def make_pairs(gold: Sequence[GoldItem], run: Run) -> list[Pair]:
     """Эталон и ответы прогона — парами по id."""
     return [Pair(g.id, g.vacancy, run.results[g.id].vacancy) for g in gold]
+
+
+def _fields_to_vacancy(fields: Fields) -> Vacancy:
+    """Строка итоговой таблицы → Vacancy, чтобы мерить её теми же метриками.
+
+    Только для вакансий с ответом модели: при ошибке разбора у Fields нет
+    grade и stack, и Vacancy не соберётся — такую вакансию не переводим.
+    """
+    return Vacancy.model_validate(
+        {
+            "title": fields.title,
+            "company": fields.company,
+            "grade": fields.grade,
+            "stack": fields.stack,
+            "salary_from": fields.salary_from,
+            "salary_to": fields.salary_to,
+            "currency": fields.currency,
+            "work_format": fields.work_format,
+            "location": "; ".join(fields.location) if fields.location else None,
+        }
+    )
+
+
+def table_run(run: Run, raw_texts: Mapping[str, str]) -> Run:
+    """Прогон «итоговая таблица»: ответы run, собранные как в vacancies (вариант C).
+
+    raw_texts — id → raw_text. Ошибка разбора остаётся ошибкой (vacancy = None):
+    промах по всем полям, как у самого прогона (решение 1b).
+    """
+    results = {
+        vacancy_id: replace(
+            r,
+            vacancy=(
+                None
+                if r.vacancy is None
+                else _fields_to_vacancy(
+                    assemble_fields(raw_texts[vacancy_id], r.vacancy)
+                )
+            ),
+        )
+        for vacancy_id, r in run.results.items()
+    }
+    return replace(run, label=f"{run.label} · таблица", results=results)
 
 
 @dataclass(frozen=True, slots=True)
@@ -356,28 +398,48 @@ def render_report(scores: Sequence[Scores], changed: Sequence[str]) -> str:
     return "\n\n".join(parts) + "\n"
 
 
-def _parse_args(argv: Sequence[str] | None = None) -> list[str]:
-    """Метки прогонов; повторы — ошибка."""
+@dataclass(frozen=True, slots=True)
+class _Args:
+    labels: list[str]
+    table: bool
+
+
+def _parse_args(argv: Sequence[str] | None = None) -> _Args:
+    """Метки прогонов; повторы — ошибка; --table — только с одной меткой."""
     parser = argparse.ArgumentParser(
         prog="python -m vacancy_radar.evaluation.evaluate",
         description="Оценить прогоны эталона → eval/gold/reports/<метки>.md",
     )
     parser.add_argument("labels", nargs="+", help="метки прогонов: v5r v6")
-    labels: list[str] = parser.parse_args(argv).labels
+    parser.add_argument(
+        "--table",
+        action="store_true",
+        help="добавить столбец итоговой таблицы vacancies (вариант C) для метки",
+    )
+    ns = parser.parse_args(argv)
+    labels: list[str] = ns.labels
     if len(set(labels)) != len(labels):
         parser.error("метки повторяются")
-    return labels
+    if ns.table and len(labels) != 1:
+        parser.error("--table — только с одной меткой (Δ = вклад кода)")
+    return _Args(labels, ns.table)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
-    labels = _parse_args(argv)
+    args = _parse_args(argv)
     gold = load_gold()
-    runs = [load_run(label) for label in labels]
-    changed = changed_texts(gold)
+    runs = [load_run(label) for label in args.labels]
+    with connect() as conn:
+        sources = load_sources(conn, [g.id for g in gold])
+    changed = changed_texts(gold, sources)
+    if args.table:
+        raw_texts = {s.external_id: s.raw_text for s in sources}
+        runs.append(table_run(runs[0], raw_texts))
     report = render_report([score_run(gold, run) for run in runs], changed)
 
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
-    path = REPORTS_DIR / f"{'_'.join(labels)}.md"
+    name = "_".join(args.labels) + ("_table" if args.table else "")
+    path = REPORTS_DIR / f"{name}.md"
     path.write_text(report, encoding="utf-8")
     print(report)
     print(f"Отчёт: {path}")
