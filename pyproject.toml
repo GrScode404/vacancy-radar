@@ -12,6 +12,7 @@ dependencies = [
     "httpx>=0.28.1",
     "langchain>=1.5.2",
     "langchain-ollama>=1.2.0",
+    "langchain-postgres>=0.0.19",
     "numpy>=2.5.5",
     "psycopg[binary]>=3.3.9",
     "pydantic>=2.14.4",
