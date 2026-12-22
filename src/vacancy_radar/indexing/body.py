@@ -25,10 +25,16 @@ def split_raw_text(raw_text: str) -> Parts:
     header, sep, description = raw_text.partition(_HEADER_END)
     if not sep:
         raise ValueError("в raw_text нет пустой строки после шапки")
+    tags, body = split_tags(description)
+    return Parts(header, tags, body)
+
+
+def split_tags(description: str) -> tuple[str | None, str]:
+    """Описание → (строка тегов сайта или None, остальной текст)."""
     first_line, _, rest = description.partition("\n")
     if first_line.startswith(_TAGS_PREFIX):
-        return Parts(header, first_line, rest)
-    return Parts(header, None, description)
+        return first_line, rest
+    return None, description
 
 
 def group_key(parts: Parts) -> str:
