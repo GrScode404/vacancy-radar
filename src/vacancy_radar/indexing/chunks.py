@@ -5,7 +5,7 @@
 
 from dataclasses import dataclass
 
-from vacancy_radar.indexing.sections import Section
+from vacancy_radar.indexing.sections import Section, split_sections
 
 # Окно bge-m3-8k — 8192 токена, длиннее Ollama молча обрежет. На наших текстах
 # ~4,3 символа на токен; предел взят с запасом: хватит и при 2 символах на токен.
@@ -38,3 +38,19 @@ def make_chunk(
 def chunk_whole(title: str, company: str | None, body: str) -> list[Chunk]:
     """Вариант A: одна группа = один чанк."""
     return [make_chunk(title, company, body, section="whole", chunk_index=0)]
+
+
+# Не считаются разметкой: есть только они — вакансия идёт целиком (F1)
+_NOT_MARKED: frozenset[Section] = frozenset({"intro", "other"})
+
+
+def chunk_sections(title: str, company: str | None, html: str) -> list[Chunk]:
+    """Вариант B2b: чанк на раздел; нет размеченных разделов — один "whole"."""
+    sections = split_sections(html)
+    if all(section in _NOT_MARKED for section, _ in sections):
+        body = "\n".join(text for _, text in sections)
+        return chunk_whole(title, company, body)
+    return [
+        make_chunk(title, company, text, section=section, chunk_index=i)
+        for i, (section, text) in enumerate(sections)
+    ]
