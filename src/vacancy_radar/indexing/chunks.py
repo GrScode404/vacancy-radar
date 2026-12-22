@@ -4,11 +4,8 @@
 """
 
 from dataclasses import dataclass
-from typing import Literal
 
-Section = Literal[
-    "duties", "requirements", "nice_to_have", "conditions", "intro", "other", "whole"
-]
+from vacancy_radar.indexing.sections import Section
 
 # Окно bge-m3-8k — 8192 токена, длиннее Ollama молча обрежет. На наших текстах
 # ~4,3 символа на токен; предел взят с запасом: хватит и при 2 символах на токен.
