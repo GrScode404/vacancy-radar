@@ -1,7 +1,13 @@
 """Смысловые разделы вакансии (вариант B2b): словарь заголовков."""
 
-from typing import Literal
+import re
+from itertools import groupby
+from typing import Literal, cast
 
+from bs4 import BeautifulSoup, Tag
+
+from vacancy_radar.indexing.body import split_tags
+from vacancy_radar.scraper.extract import html_to_text
 from vacancy_radar.scraper.hashing import normalize_for_hash
 
 Section = Literal[
@@ -88,3 +94,55 @@ _TRAILING = " :.!?"
 def _normalize(heading: str) -> str:
     """Регистр, пробелы, ё, невидимые символы — как для хеша; без «:» в конце."""
     return normalize_for_hash(heading).rstrip(_TRAILING)
+
+
+_HEADING_TAGS = ("h1", "h2", "h3", "h4", "h5", "h6")
+_BOLD_TAGS = ("strong", "b")
+
+
+def _is_heading(tag: Tag) -> bool:
+    """<hN> или <p>, где весь текст жирный (знаки в конце могут быть вне <b>)."""
+    if tag.name in _HEADING_TAGS:
+        return True
+    return all(
+        node.find_parent(_BOLD_TAGS) is not None
+        for node in tag.find_all(string=True)
+        if node.strip().strip(_TRAILING)
+    )
+
+
+# Метка начала раздела: символ из области частного использования Юникода,
+# в обычном тексте не встречается
+_MARK = "\ue000"
+_MARK_RE = re.compile(f"{_MARK}(\\w+){_MARK}")
+
+
+def _mark_sections(html: str) -> str:
+    """HTML, где перед каждым заголовком из словаря стоит абзац-метка."""
+    soup = BeautifulSoup(html, "html.parser")
+    for tag in soup.find_all(("p", *_HEADING_TAGS)):
+        section = _SECTION_BY_HEADING.get(_normalize(tag.get_text()))
+        if section is not None and _is_heading(tag):
+            mark = soup.new_tag("p")
+            mark.string = f"{_MARK}{section}{_MARK}"
+            tag.insert_before(mark)
+    return str(soup)
+
+
+def split_sections(html: str) -> list[tuple[Section, str]]:
+    """Разделы по порядку, без строки тегов; заголовок остаётся в тексте.
+
+    Текст до первого известного заголовка — "other". Соседние разделы одной
+    категории склеены.
+    """
+    # Группа в шаблоне: split даёт [до, раздел, текст, раздел, текст, …]
+    first, *rest = _MARK_RE.split(html_to_text(_mark_sections(html)))
+    _, first = split_tags(first)
+    pieces: list[tuple[Section, str]] = [("other", first.strip())]
+    for name, text in zip(rest[::2], rest[1::2], strict=True):
+        pieces.append((cast(Section, name), text.strip()))  # имя ставили мы сами
+    filled = (piece for piece in pieces if piece[1])
+    return [
+        (section, "\n".join(text for _, text in group))
+        for section, group in groupby(filled, key=lambda piece: piece[0])
+    ]
