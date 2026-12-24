@@ -11,6 +11,7 @@ from typing import Any, Literal
 import psycopg
 
 from vacancy_radar.indexing.groups import Group, Member
+from vacancy_radar.indexing.vector_store import IndexName
 
 UpsertResult = Literal["inserted", "updated", "unchanged"]
 
@@ -89,3 +90,52 @@ def delete_missing(
         # <> ALL('{}') истинно для любой строки: удалился бы весь индекс
         raise ValueError("пустой список групп: удаление стёрло бы весь индекс")
     return conn.execute(_DELETE_SQL, [list(keys)]).rowcount
+
+
+def load_html(
+    conn: psycopg.Connection[tuple[Any, ...]], ids: Collection[int]
+) -> dict[int, str]:
+    """HTML описания по raw_vacancies.id — исходник для нарезки на разделы."""
+    rows = conn.execute(
+        "SELECT id, raw_json->>'description' FROM raw_vacancies WHERE id = ANY(%s)",
+        [list(ids)],
+    ).fetchall()
+    return dict(rows)
+
+
+def load_fingerprints(
+    conn: psycopg.Connection[tuple[Any, ...]], index_name: IndexName
+) -> dict[str, str]:
+    """group_key → отпечаток для групп, записанных в этот индекс полностью."""
+    rows = conn.execute(
+        "SELECT group_key, fingerprint FROM index_state WHERE index_name = %s",
+        [index_name],
+    ).fetchall()
+    return dict(rows)
+
+
+def delete_fingerprint(
+    conn: psycopg.Connection[tuple[Any, ...]], index_name: IndexName, group_key: str
+) -> None:
+    """Снять отметку «готово» — до того, как трогать чанки группы."""
+    conn.execute(
+        "DELETE FROM index_state WHERE index_name = %s AND group_key = %s",
+        [index_name, group_key],
+    )
+
+
+def save_fingerprint(
+    conn: psycopg.Connection[tuple[Any, ...]],
+    index_name: IndexName,
+    group_key: str,
+    fingerprint: str,
+) -> None:
+    """Поставить отметку «готово» — после записи всех чанков группы.
+
+    Без ON CONFLICT: старая отметка должна быть уже снята, иначе — ошибка.
+    """
+    conn.execute(
+        "INSERT INTO index_state (index_name, group_key, fingerprint) "
+        "VALUES (%s, %s, %s)",
+        [index_name, group_key, fingerprint],
+    )
