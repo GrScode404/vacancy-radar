@@ -9,6 +9,7 @@ from langchain_core.runnables import Runnable
 from langchain_postgres import PGEngine, PGVectorStore
 
 from vacancy_radar.answer.answer import Reply, ask, make_model
+from vacancy_radar.api.errors import add_error_handlers
 from vacancy_radar.api.schemas import AskRequest
 from vacancy_radar.db import connect, sqlalchemy_url
 from vacancy_radar.indexing.vector_store import open_store
@@ -16,7 +17,8 @@ from vacancy_radar.indexing.vector_store import open_store
 
 async def get_store() -> AsyncIterator[PGVectorStore]:
     """Хранилище: одно на всё приложение, при остановке закрываем его пул."""
-    engine = PGEngine.from_connection_string(sqlalchemy_url())
+    # pool_pre_ping: после перезапуска базы пул сам заменит мёртвые подключения
+    engine = PGEngine.from_connection_string(sqlalchemy_url(), pool_pre_ping=True)
     try:
         yield open_store(engine, "whole")
     finally:
@@ -39,6 +41,7 @@ ModelDep = Annotated[Runnable[Any, Any], Depends(get_model, scope="lifespan")]
 ConnDep = Annotated[psycopg.Connection[tuple[Any, ...]], Depends(get_conn)]
 
 app = FastAPI(title="Радар вакансий")
+add_error_handlers(app)
 
 
 # def, а не async def: ask() блокирующая, FastAPI выполнит её в пуле потоков
