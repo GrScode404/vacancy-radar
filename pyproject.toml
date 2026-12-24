@@ -39,6 +39,8 @@ dev = [
 
 [tool.ruff]
 line-length = 88
+# Только src: иначе папка ollama/ в корне выглядит как наш пакет ollama
+src = ["src"]
 
 [tool.ruff.lint]
 select = ["E", "W", "F", "I", "B", "UP", "SIM", "RUF"]
