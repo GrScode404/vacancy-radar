@@ -8,6 +8,7 @@ from typing import Any
 import psycopg
 from langchain.chat_models import init_chat_model
 from langchain.messages import AIMessage
+from langchain_core.language_models import BaseChatModel
 from langchain_core.runnables import Runnable
 from langchain_postgres import PGVectorStore
 
@@ -42,9 +43,9 @@ class Reply:
     sources: list[Source]
 
 
-def make_model(*, reasoning: bool = REASONING) -> Runnable[Any, Any]:
-    """Модель со structured output. Создаётся один раз, не на каждый вопрос."""
-    model = init_chat_model(
+def make_chat_model(*, reasoning: bool = REASONING) -> BaseChatModel:
+    """Модель с общими настройками, без схемы ответа."""
+    return init_chat_model(
         MODEL_NAME,
         model_provider="ollama",
         temperature=0,
@@ -52,6 +53,11 @@ def make_model(*, reasoning: bool = REASONING) -> Runnable[Any, Any]:
         num_predict=MAX_OUTPUT_TOKENS,
         reasoning=reasoning,
     )
+
+
+def make_model(*, reasoning: bool = REASONING) -> Runnable[Any, Any]:
+    """Модель со structured output. Создаётся один раз, не на каждый вопрос."""
+    model = make_chat_model(reasoning=reasoning)
     return model.with_structured_output(Answer, include_raw=True)
 
 
