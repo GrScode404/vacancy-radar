@@ -23,9 +23,39 @@ class SearchFilters(BaseModel):
     # forbid: опечатка в имени поля — ошибка, а не поиск без фильтра
     model_config = ConfigDict(extra="forbid", frozen=True)
 
-    grade: list[Grade] | None = Field(default=None, min_length=1)
-    work_format: list[WorkFormat] | None = Field(default=None, min_length=1)
-    stack: list[str] | None = None
+    # description читают модель агента и Swagger
+    grade: list[Grade] | None = Field(
+        default=None,
+        min_length=1,
+        description=(
+            "Грейд: junior (джун), middle (мидл), senior (сеньор), lead (тимлид). "
+            "Можно несколько: подойдёт любой из них. "
+            "unknown — грейд в вакансии не указан; передавай, только если "
+            "спрашивают именно о таких вакансиях. "
+            "Если в вопросе грейда нет, не заполняй."
+        ),
+    )
+    work_format: list[WorkFormat] | None = Field(
+        default=None,
+        min_length=1,
+        description=(
+            "Формат работы: remote (удалёнка), hybrid (гибрид), office (офис). "
+            "Можно несколько: подойдёт любой из них. "
+            "unknown — формат в вакансии не указан; передавай, только если "
+            "спрашивают именно о таких вакансиях. "
+            "Если в вопросе формата нет, не заполняй."
+        ),
+    )
+    stack: list[str] | None = Field(
+        default=None,
+        description=(
+            "Технологии, например Python или Kafka. "
+            "Пиши их латиницей, как принято: «питон» → Python, «кафка» → Kafka. "
+            "Если их несколько, в вакансии должны быть все сразу. "
+            "Только технологии, без профессий и должностей. "
+            "Если в вопросе технологий нет, не заполняй."
+        ),
+    )
 
     @field_validator("stack")
     @classmethod
