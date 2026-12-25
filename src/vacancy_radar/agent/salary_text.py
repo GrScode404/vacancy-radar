@@ -37,27 +37,20 @@ def _money(amount: int) -> str:
 
 def _currency_line(stats: CurrencyStats) -> str:
     if stats.vacancies == 1:
-        bound = (
-            "в ней указана только одна граница («от» или «до»)"
-            if stats.one_bound
-            else "это середина вилки"
-        )
-        line = (
-            f"{stats.currency}: {_money(stats.median)}, "
-            f"единственная вакансия с зарплатой в этой валюте, {bound}."
-        )
+        amounts = _money(stats.median)
     else:
-        line = (
-            f"{stats.currency}: медиана {_money(stats.median)}, "
-            f"от {_money(stats.min)} до {_money(stats.max)}, "
-            f"вакансий в расчёте: {stats.vacancies}."
+        amounts = (
+            f"медиана {_money(stats.median)}, "
+            f"от {_money(stats.min)} до {_money(stats.max)}"
         )
+    line = f"{stats.currency}: {amounts}, вакансий в расчёте: {stats.vacancies}."
     if stats.vacancies <= FEW_VACANCIES:
         line += " Данных слишком мало, это не статистика."
     return line
 
 
 def _skipped_line(stats: SalaryStats, filters: SearchFilters) -> str:
+    """Вакансии вне расчёта. Прямо говорим, что они не входят в подошедшие."""
     fields = [
         name
         for name, values in (
@@ -66,9 +59,11 @@ def _skipped_line(stats: SalaryStats, filters: SearchFilters) -> str:
         )
         if values is not None and "unknown" not in values
     ]
+    start = f"Кроме подошедших ({stats.matched}), в" if stats.matched > 0 else "В"
     return (
-        f"Не учтены вакансии с зарплатой, где не указан {' или '.join(fields)}: "
-        f"{stats.skipped_unknown}."
+        f"{start} базе есть вакансии с зарплатой, "
+        f"где не указан {' или '.join(fields)}: {stats.skipped_unknown}. "
+        "Подходят ли они под условия, неизвестно, поэтому в расчёт они не вошли."
     )
 
 
