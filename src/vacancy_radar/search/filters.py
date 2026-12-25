@@ -1,6 +1,6 @@
 """Фильтры поиска: что можно задать в запросе и как это понимает хранилище."""
 
-from typing import Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
@@ -56,6 +56,12 @@ class SearchFilters(BaseModel):
             "Если в вопросе технологий нет, не заполняй."
         ),
     )
+
+    @field_validator("grade", "work_format", "stack", mode="before")
+    @classmethod
+    def _wrap_single(cls, value: Any) -> Any:
+        """Одно значение без списка — список из него: модель так ошибается."""
+        return [value] if isinstance(value, str) else value
 
     @field_validator("stack")
     @classmethod
