@@ -100,9 +100,16 @@ def ask(
     model: Runnable[Any, Any],
     question: str,
     filters: SearchFilters,
+    *,
+    query: str | None = None,
 ) -> Reply:
-    """Весь путь: вопрос и фильтры → ответ с источниками."""
-    reply = generate(model, question, search(conn, store, question, filters))
+    """Весь путь: вопрос и фильтры → ответ с источниками.
+
+    query — что искать, если это не сам вопрос (запрос агента);
+    на question отвечает модель.
+    """
+    found = search(conn, store, question if query is None else query, filters)
+    reply = generate(model, question, found)
     if _hides_unknown(filters):
         reply = replace(reply, text=f"{reply.text}\n\n{FILTER_NOTE}")
     return reply
